@@ -1,0 +1,143 @@
+// Bản tiếng Việt cho kế hoạch: ý tưởng, các ngày, thông tin chuyến đi.
+// Khóa trùng với IDEAS / DAYS / INFO. Thiếu câu nào thì app tự dùng tiếng Anh.
+const VI_TAGS = {
+  "car": "ô tô", "full day": "cả ngày", "train": "tàu hỏa", "near home": "gần nhà", "no car": "không lái xe",
+  "taxi / C30 minibus": "taxi / xe buýt nhỏ C30", "free": "miễn phí", "walk 15 min": "đi bộ 15 phút", "or taxi": "hoặc taxi",
+  "walk": "đi bộ", "taxi back": "taxi về", "taxi": "taxi", "taxi 5 min": "taxi 5 phút", "flat": "đường bằng",
+  "short taxi": "taxi gần", "indoor": "trong nhà", "taxi 10 min": "taxi 10 phút", "no walking": "không cần đi bộ",
+  "sit down": "ngồi xem", "tapas": "tapas", "no lamb: ask": "hỏi kỹ: không thịt cừu", "view": "cảnh đẹp",
+  "Alhambra": "Alhambra", "work-friendly": "tiện cho Thảo làm việc", "book": "cần đặt bàn", "easy": "nhẹ nhàng",
+  "early night": "ngủ sớm"
+};
+
+const VI_IDEAS = {
+  "drive-lapice": { title: "Ăn trưa ở Puerto Lápice (làng Don Quixote)", sub: "Ngay cạnh đường cao tốc A-4, cách Madrid khoảng 1 giờ 45 phút",
+    steps: ["Lái xe về phía nam theo đường A-4 hướng Córdoba/Granada", "Rẽ vào Puerto Lápice; dạo quanh quảng trường Plaza Mayor nhỏ xinh", "Ăn trưa ở quán Venta del Quijote", "Đi tiếp đến Granada (khoảng 2 giờ 45 phút)"] },
+  "drive-consuegra": { title: "Ghé cối xay gió Consuegra + ăn trưa", sub: "Thêm khoảng 40 phút; điểm chụp ảnh kinh điển",
+    steps: ["Rời đường A-4 gần Madridejos, 20 phút đến Consuegra", "Lái xe lên đồi ngắm cối xay gió và lâu đài", "Ăn trưa ở thị trấn Consuegra hoặc quay lại Puerto Lápice", "Đi tiếp đến Granada"] },
+  "drive-direct": { title: "Lái thẳng một mạch, dừng nghỉ ngắn", sub: "Nhanh nhất, để nghỉ cho đỡ mệt sau chuyến bay",
+    steps: ["Dừng uống cà phê và đi vệ sinh ở trạm dừng chân trên cao tốc", "Đến Granada sớm và nghỉ ngơi"] },
+  "north-jaen": { title: "Dừng ở điểm ngắm cảnh lâu đài Jaén", sub: "Sau khoảng 1 giờ lái xe; từ cao tốc lái lên mất 10–15 phút",
+    steps: ["Lái về hướng bắc tới Jaén (khoảng 1 giờ)", "Lái lên lâu đài Castillo de Santa Catalina; đi bộ ra cây thánh giá trắng", "Uống cà phê ở khách sạn Parador", "Đi tiếp về Madrid (khoảng 3 giờ 30 phút)"] },
+  "north-consuegra": { title: "Dừng ở cối xay gió Consuegra", sub: "Rẽ khỏi đường A-4 gần Madridejos khoảng 20 phút (thêm 40 phút)",
+    steps: ["Lái về hướng bắc theo đường A-44 / A-4", "Rẽ vào xem cối xay gió Consuegra", "Đi tiếp về Madrid"] },
+  "north-both": { title: "Lâu đài Jaén + cối xay gió Consuegra", sub: "Dừng cả hai nơi, ngày đi dài hơn",
+    steps: ["Điểm ngắm cảnh lâu đài Jaén (sau khoảng 1 giờ)", "Ăn trưa ở quán Venta del Quijote, Puerto Lápice (trên đường A-4)", "Cối xay gió Consuegra", "Đến Madrid lúc chiều muộn"] },
+  "trip-coast": { title: "Phương án A: Ra biển — Salobreña hoặc Almuñécar", sub: "Đi về phía nam khoảng 1 giờ. Ăn hải sản bên bờ biển, dạo đường ven biển.",
+    steps: ["Xuất phát khoảng 10:00", "Salobreña: đi dạo đường ven biển dưới chân tảng đá có lâu đài", "Ăn trưa hải sản ở Casa Emilio hoặc El Peñón bên bờ biển", "Hoặc đi thêm 15 phút đến Almuñécar", "Về đến Granada khoảng 17:00"] },
+  "trip-alpujarra": { title: "Phương án B: Làng núi Alpujarra", sub: "Những ngôi làng trắng trên núi Sierra Nevada. Mỗi chiều 1 giờ 10 phút, đường núi quanh co.",
+    steps: ["Xuất phát khoảng 10:00 — đoạn cuối là đường núi quanh co, lái chậm", "Pampaneira: quảng trường chính, quán cà phê, tiệm dệt thảm và tiệm sô-cô-la", "Ăn trưa thong thả ở Pampaneira (giăm bông và món hầm địa phương)", "Tùy chọn: lái lên vài phút tới làng Bubión và Capileira", "Về trước 17:00"] },
+  "trip-malaga": { title: "Phương án B đi tàu: Málaga", sub: "Tàu đi lúc 7:36; tàu về 16:38, đến nơi 18:00",
+    steps: ["Đi taxi ra ga Granada đón tàu 7:36", "Phố cổ: nhà thờ lớn, nhà hát La Mã, pháo đài Alcazaba", "Ăn trưa ở chợ Atarazanas hoặc quán El Pimpi", "Dạo bến cảng, ăn churros ở Casa Aranda", "Tàu về lúc 16:38, đến nơi 18:00"] },
+  "trip-guadix": { title: "Phương án C đi tàu: thị trấn nhà hang Guadix", sub: "Thị trấn nơi người dân vẫn sống trong những ngôi nhà đào vào sườn đồi",
+    steps: ["Đi tàu đến Guadix (khoảng 1 giờ) — kiểm tra giờ tàu", "Nhà thờ lớn và khu trung tâm cổ", "Đi lên khu nhà hang và trung tâm giới thiệu", "Ăn trưa tapas ở La Bodeguilla hoặc Bodegas Calatrava, rồi đi tàu về"] },
+  "trip-alhambra-free": { title: "Ở lại Granada: cổng phía nam Alhambra & vườn Carmen de los Mártires", sub: "Miễn phí, không cần lái xe. Chủ nhật và ngày lễ vườn Carmen mở cửa 10:00–18:00.",
+    steps: ["Đi taxi (hoặc xe buýt nhỏ màu đỏ C30 từ quảng trường Isabel la Católica) lên Alhambra", "Khu vào tự do: Cổng Công lý, Cổng Rượu, Quảng trường Bể nước", "Cung điện Carlos V & Bảo tàng Alhambra — ngồi nghỉ trên ghế đá ở sân tròn", "Cà phê hoặc ăn trưa ở khách sạn Parador trên phố Calle Real", "Đi taxi hoặc xe C30 xuống vườn Carmen de los Mártires: hồ nước, chim công, cảnh đẹp", "Taxi về nhà (5 phút)"] },
+  "trip-stay": { title: "Ở lại Granada — Chủ nhật thong thả", sub: "Nghỉ ngơi sau chặng lái xe dài; đi dạo gần nhà",
+    steps: ["Ăn sáng muộn ở nhà", "Đi dạo vườn ven sông", "Ăn trưa thong thả ở Los Altramuces, quảng trường Campo del Príncipe", "Nghỉ buổi chiều"] },
+
+  "am-cathedral": { title: "Nhà nguyện Hoàng gia, Nhà thờ lớn & chợ lụa", sub: "Vòng đi bộ đường bằng trong phố cổ; ăn trưa gần Bib-Rambla",
+    steps: ["Đi bộ hoặc taxi ngắn từ Airbnb (đi bộ khoảng 15 phút)", "Vào Nhà nguyện Hoàng gia trước — trước giờ đóng cửa 13:30", "Cung điện Madraza (ngay đối diện)", "Nghỉ uống cà phê trong chợ San Agustín", "Nhà thờ chính tòa Granada", "Dạo chợ Alcaicería, rồi ăn trưa ở Los Manueles gần Bib-Rambla", "Đi bộ 5 phút đến Corral del Carbón (miễn phí, xem 10–15 phút)", "Taxi về nhà nghỉ ngơi"] },
+  "am-jeronimo": { title: "Tu viện San Jerónimo & chợ", sub: "Lựa chọn yên tĩnh hơn thay cho Madraza",
+    steps: ["Tu viện Hoàng gia San Jerónimo — hành lang và nhà thờ", "Cà phê ở chợ San Agustín", "Nhà nguyện Hoàng gia (trước 13:30)", "Ăn trưa ở Los Manueles, gần Bib-Rambla"] },
+  "am-salon": { title: "Vườn ven sông & Cuarto Real", sub: "Nhẹ nhàng, đường bằng, cách Airbnb 5–10 phút",
+    steps: ["Vườn Salón & đường dạo Bomba — ghế đá bên sông", "Cung Cuarto Real de Santo Domingo (xem giờ mở cửa)", "Cà phê ở Los Altramuces, quảng trường Campo del Príncipe"] },
+  "am-darro": { title: "Quảng trường Plaza Nueva, dạo sông Darro & nhà tắm Ả Rập", sub: "Đường dạo bằng phẳng ven sông, dưới chân Alhambra",
+    steps: ["Đi bộ hoặc taxi ngắn đến Plaza Nueva (khoảng 15 phút)", "Đi dạo phố Carrera del Darro bằng phẳng dọc bờ sông", "El Bañuelo — nhà tắm Ả Rập thế kỷ 11 (xem 15 phút)", "Cà phê ở Paseo de los Tristes, ngước lên thấy Alhambra", "Khoảng 12:30: taxi về"] },
+  "am-albaicin": { title: "Albaicín: điểm ngắm San Nicolás & Plaza Larga", sub: "Taxi lên, đi bộ nhẹ, taxi xuống, ăn trưa bên sông",
+    steps: ["Taxi đến Mirador de San Nicolás — cảnh Alhambra như bưu thiếp", "Đi bộ 5–10 phút đến Plaza Larga uống cà phê", "Taxi xuống", "Ăn trưa ở Paseo de los Tristes", "Hoặc: ăn trưa kiểu Ma-rốc và uống trà ở phố Calderería, gần Plaza Nueva"] },
+  "am-slow": { title: "Buổi sáng thong thả ở nhà + đi chợ", sub: "Ngày nghỉ cho đôi chân mỏi",
+    steps: ["Ngủ dậy muộn, uống cà phê và trà Việt ở nhà", "Mua trái cây, phô mai và ô liu ở chợ San Agustín", "Đi dạo ngắn ở vườn ven sông"] },
+  "am-alhambra-south": { title: "Cổng phía nam Alhambra & vườn Carmen de los Mártires (không cần vé)", sub: "Các khu vào tự do của Alhambra cùng khu vườn lãng mạn. Đi taxi hoặc xe buýt nhỏ lên, trên đó đi bộ nhẹ. Thứ Năm là ngày đã có vé Alhambra, nên chọn phương án này vào ngày khác.",
+    steps: ["Đi taxi hoặc xe buýt nhỏ màu đỏ C30 từ quảng trường Isabel la Católica lên Alhambra. Đừng đi bộ lên dốc Cuesta de Gomérez vì rất dốc.", "Cổng Công lý, Cổng Rượu & Quảng trường Bể nước (miễn phí)", "Cung điện Carlos V & Bảo tàng Alhambra: ngồi nghỉ ở sân tròn", "Xem hộp gỗ khảm ở xưởng Laguna Taracea trên phố Calle Real", "Taxi hoặc xe C30 đến vườn Carmen de los Mártires; nếu mỏi chân thì ở tầng trên cạnh hồ nước", "Uống nước ngắm cảnh trên sân thượng khách sạn Alhambra Palace", "Taxi về nhà khoảng 13:30 (5 phút)"] },
+  "am-carmen": { title: "Vườn Carmen de los Mártires (bản nhẹ nhàng)", sub: "Chỉ đi vườn: taxi 5 phút từ Airbnb, miễn phí, có ghế đá cạnh hồ. Ngày lễ 8/12 cũng mở cửa (10:00–18:00).",
+    steps: ["Taxi đến Carmen de los Mártires (đưa thẻ taxi cho tài xế)", "Đi dạo chậm ở tầng trên: hồ lớn, chim công, các tháp Alhambra", "Cà phê trên sân thượng khách sạn Alhambra Palace, cách vài phút", "Taxi xuống Campo del Príncipe ăn trưa ở Los Altramuces"] },
+  "am-botanico": { title: "Vườn Bách thảo Đại học & quảng trường Trinidad", sub: "Bằng phẳng, nhiều bóng mát và miễn phí — buổi sáng nhẹ nhất cho Ba. Chỉ mở ngày thường.",
+    steps: ["Đi bộ (khoảng 15 phút) hoặc taxi ngắn đến vườn trên phố Calle Málaga", "Ngồi dưới những cây cổ thụ; cây nào cũng có biển tên", "Đi 2 phút đến quảng trường Trinidad, nhiều cây xanh và ghế đá", "Bánh pionono & cà phê ở tiệm López-Mezquita", "Ăn trưa cá chiên ở Los Diamantes (phố Navas), hoặc taxi về nhà"] },
+  "am-baroque": { title: "Vương cung thánh đường dát vàng San Juan de Dios & San Jerónimo", sub: "Hai nhà thờ lộng lẫy cách nhau 3 phút, đường bằng gần trung tâm",
+    steps: ["Taxi ngắn đến Vương cung thánh đường San Juan de Dios", "Nội thất dát vàng & căn phòng vàng của thánh (có máy thuyết minh)", "Đi bộ 3 phút đến hành lang tu viện San Jerónimo", "Cà phê hoặc ăn trưa ở chợ San Agustín", "Taxi về nhà"] },
+  "am-cartuja": { title: "Tu viện La Cartuja (đi taxi)", sub: "Một trong những phòng thánh Baroque lộng lẫy nhất Tây Ban Nha; bên trong đi lại gần",
+    steps: ["Taxi đến tu viện Monasterio de la Cartuja (mở cửa 10:00)", "Hành lang, nhà thờ và phòng thánh trắng–vàng (khoảng 1 giờ)", "Taxi về; ăn trưa ở chợ San Agustín"] },
+  "am-train": { title: "Đi tàu du lịch: ngồi ngắm Granada", sub: "Tàu lên xuống tự do, chạy qua Alhambra, Albaicín và thành phố. Gần như không phải đi bộ. Vé 2 ngày khoảng €14 người lớn / €7 trên 65 tuổi (kiểm tra lại).",
+    steps: ["Lên tàu ở trạm Granada City Tour gần nhất (xem bản đồ; trạm Nhà thờ lớn đang tạm ngưng). Mùa đông chạy khoảng 09:30–19:30.", "Đi trọn vòng lên phía Alhambra và qua khu Albaicín", "Tùy chọn: xuống ở Albaicín uống cà phê ở Plaza Larga, rồi lên chuyến sau", "Ăn trưa gần Plaza Nueva ở Bodegas Castañeda"] },
+  "am-lorca": { title: "Nhà mùa hè của Lorca & công viên García Lorca", sub: "Công viên lớn, bằng phẳng, có vườn hồng + tham quan ngắn có hướng dẫn trong nhà nhà thơ. Đóng cửa thứ Hai.",
+    steps: ["Taxi đến Huerta de San Vicente (xem giờ tham quan có hướng dẫn)", "Tham quan ngôi nhà có hướng dẫn, khoảng 30 phút", "Đi dạo chậm và ngồi ghế đá trong công viên", "Taxi về ăn trưa ở khu Realejo"] },
+
+  "lunch-castaneda": { title: "Tapas ở Bodegas Castañeda", sub: "Quán cổ điển ngay cạnh Plaza Nueva", steps: ["Bodegas Castañeda — giăm bông, phô mai, rượu vermut"] },
+  "lunch-fish": { title: "Cá chiên ở Los Diamantes", sub: "Pescaíto frito, món kinh điển của Granada", steps: ["Los Diamantes (phố Navas hoặc Plaza Nueva)"] },
+  "lunch-market": { title: "Ăn trưa ở chợ San Agustín", sub: "Ăn nhẹ hải sản và giăm bông ở các quầy đặc sản", steps: ["Quầy Charcutería Antigua Alacena hoặc một quầy hải sản trong chợ"] },
+  "lunch-moroccan": { title: "Ăn trưa kiểu Ma-rốc ở phố Calderería", sub: "Tajine gà, bánh pastela & trà bạc hà", steps: ["Tetería Kasbah (phố Calderería Nueva) hoặc nhà hàng Arrayanes"] },
+  "lunch-realejo": { title: "Ăn trưa tapas miễn phí ở khu Realejo", sub: "Gần nhà — gọi đồ uống, tapas cứ thế mang ra", steps: ["Los Altramuces hoặc Trasgu ở quảng trường Campo del Príncipe"] },
+  "lunch-tristes": { title: "Ăn trưa ngắm Alhambra", sub: "Các quán có bàn ngoài trời ở Paseo de los Tristes", steps: ["Ruta del Azafrán hoặc Casa 1899"] },
+  "lunch-parador": { title: "Ăn trưa nhẹ ở Parador (trong khuôn viên Alhambra)", sub: "Không cần xuống đồi", steps: ["Sân hiên quán cà phê của Parador de Granada"] },
+  "lunch-home": { title: "Ăn trưa ở nhà", sub: "Nghỉ ngơi trước buổi chiều làm việc của Thảo", steps: ["Nấu ăn với đồ mua ở Mercadona (phố Acera del Darro) hoặc chợ San Agustín"] },
+
+  "pm-sacromonte": { title: "Dạo khu nhà hang Sacromonte", sub: "Trước giờ xem flamenco — tapas ngắm Alhambra",
+    steps: ["Taxi đến đường Camino del Sacromonte", "Đi bộ chậm dọc con đường", "Bảo tàng Nhà hang Sacromonte nếu còn thời gian (đường dốc)", "Uống nước và ăn tapas ở các quán dọc đường", "Đi bộ vài phút đến La Faraona"] },
+  "pm-rest": { title: "Nghỉ ở nhà (Ba Mẹ ngủ trưa, Thảo làm việc)", sub: "Ngủ trưa (siesta) như người bản xứ", steps: ["Ngủ trưa / uống trà ở nhà", "Đi dạo ngắn trong vườn lúc hoàng hôn"] },
+  "pm-salon": { title: "Ba Mẹ đi dạo: vườn ven sông", sub: "Đường bằng, cách Airbnb 5–10 phút", steps: ["Vườn Salón & đường dạo Bomba", "Cà phê ở Kiosco Las Titas"] },
+  "pm-shopping": { title: "Mua quà lưu niệm ở chợ Alcaicería", sub: "Gốm, hộp gỗ khảm taracea, đèn lồng",
+    steps: ["Các con hẻm Alcaicería: El Zoco Nazarí (đèn lồng), Artesanía Alféizar (đồ thủ công địa phương)", "Mua bánh pionono mang về ở Casa Ysla (đại lộ Constitución)", "Churros ở Gran Café Bib-Rambla"] },
+  "pm-carmen": { title: "Ba Mẹ: vườn Carmen de los Mártires", sub: "Mở cửa thứ Hai–thứ Sáu 16:00–18:00. Taxi 5 phút; đưa thẻ taxi cho tài xế cả lúc đi và về.",
+    steps: ["Taxi đến Carmen de los Mártires", "Hồ nước, chim công và cảnh Alhambra từ tầng trên", "Taxi về nhà (đưa thẻ taxi địa chỉ Airbnb)"] },
+  "pm-botanico": { title: "Ba Mẹ: Vườn Bách thảo & bánh ngọt", sub: "Bằng phẳng và miễn phí; ngày thường mở đến khoảng 20:00",
+    steps: ["Taxi ngắn đến Vườn Bách thảo Đại học", "Ngồi nghỉ trên ghế đá dưới tán cây", "Ăn xế (merienda) ở tiệm bánh López-Mezquita", "Taxi về nhà"] },
+
+  "eve-realejo": { title: "Ăn tối ở khu Realejo & Campo del Príncipe", sub: "Gần nhà — buổi tối nhẹ nhàng", steps: ["Đi bộ đến Campo del Príncipe", "Ăn tối tapas ở Los Altramuces trên quảng trường, hoặc Taberna La Tana"] },
+  "eve-home": { title: "Ăn tối đơn giản ở nhà", sub: "Đồ siêu thị hoặc mua mang về; Thảo có thể làm việc", steps: ["Đồ ăn làm sẵn ở siêu thị El Corte Inglés (Puerta Real), hoặc nấu ở nhà", "Ba Mẹ nghỉ ngơi; Thảo làm việc"] },
+  "eve-tana": { title: "Rượu vang & tapas ở Taberna La Tana", sub: "Quán nhỏ ấm cúng ở Realejo, nên đến sớm (20:00)", steps: ["Taberna La Tana, quảng trường Placeta del Agua"] },
+  "eve-churros": { title: "Đèn Giáng sinh & churros ở Bib-Rambla", sub: "Chợ Giáng sinh + sô-cô-la nóng", steps: ["Đi bộ đến quảng trường Bib-Rambla — chợ Giáng sinh", "Churros chấm sô-cô-la", "Taxi về nhà"] },
+  "eve-tristes": { title: "Ngắm Alhambra lên đèn từ Paseo de los Tristes", sub: "Đẹp tuyệt nhưng cần taxi cả hai chiều", steps: ["Taxi đến Paseo de los Tristes", "Ăn tối ở Ruta del Azafrán hoặc Casa 1899, ngước lên thấy Alhambra rực đèn", "Taxi về nhà"] },
+  "eve-view": { title: "Bữa tối đặc biệt ngắm cảnh ở Albaicín", sub: "El Huerto de Juan Ranas hoặc Mirador de Morayma — nên đặt bàn trước", steps: ["Taxi lên khu Albaicín", "Ăn tối ở El Huerto de Juan Ranas hoặc Mirador de Morayma (đặt bàn trước)"] },
+
+  "mad-xmas": { title: "Dạo Madrid mùa Giáng sinh", sub: "Vườn Cung điện Hoàng gia → chợ Plaza Mayor → Puerta del Sol",
+    steps: ["(Tùy chọn) Taxi đến Plaza de Oriente; vườn và tượng trước Cung điện Hoàng gia", "Chợ Giáng sinh ở Plaza Mayor", "Puerta del Sol — cây thông Noel khổng lồ và đèn trang trí, cách 2 phút"] },
+  "mad-food": { title: "Đi ăn khắp Madrid", sub: "Chợ San Miguel, bánh mì kẹp mực, churros", steps: ["Tapas ở chợ San Miguel", "Bánh mì kẹp mực chiên ở La Campana", "Churros ở Chocolatería San Ginés"] },
+  "mad-rest": { title: "Nghỉ ở khách sạn, tối đi ngắm đèn", sub: "Sáng mai Ba Mẹ bay sớm", steps: ["Nghỉ ngơi sau chặng lái xe dài", "Taxi ngắn đến Puerta del Sol ngắm đèn"] },
+  "mad-dinner-plaza": { title: "Ăn tối gần Plaza Mayor", sub: "Tapas quanh quảng trường", steps: ["Bánh mì kẹp mực ở La Campana, rồi ăn nhẹ ở chợ San Miguel"] },
+  "mad-dinner-hotel": { title: "Ăn tối sớm gần khách sạn", sub: "Ba Mẹ bay lúc 7 giờ sáng — đi ngủ sớm", steps: ["Ăn tối gần khách sạn; xếp đồ; đi ngủ sớm"] },
+
+  "arr-rest": { title: "Nghỉ ngơi & đi siêu thị", sub: "Hồi sức sau chuyến bay",
+    steps: ["Nghỉ ngơi", "Đi siêu thị Mercadona, số 98 phố Acera del Darro (mở đến khoảng 21:30). Mua đủ đồ: Chủ nhật 6 và thứ Ba 8 là ngày lễ, phần lớn cửa hàng đóng cửa."] },
+  "arr-walk": { title: "Đi dạo ngắn ở vườn ven sông", sub: "Không khí trong lành giúp đỡ mệt do lệch múi giờ", steps: ["Vườn Salón", "Mua đồ ở siêu thị El Corte Inglés cạnh Puerta Real, ngay bên vườn"] },
+  "arr-dinner": { title: "Ăn tối sớm, đi ngủ sớm", sub: "Gần nhà", steps: ["Ăn tối sớm ở Los Altramuces, Campo del Príncipe", "Đi ngủ sớm"] },
+  "arr-home": { title: "Ăn tối ở nhà", sub: "Đồ ăn đơn giản mua ở siêu thị", steps: ["Bánh mì, giăm bông, phô mai và trái cây mua ở Mercadona; đi ngủ sớm"] }
+};
+
+// Các ngày: ghi chú, việc cần làm, và các mục cố định (tiêu đề + các bước)
+const VI_DAYS = {
+  "2026-12-05": { city: "Madrid → Granada", notes: ["Ngày dài: khoảng 4 giờ 30 phút lái xe cộng thời gian dừng nghỉ. Nếu được thì thay phiên nhau lái."] },
+  "2026-12-06": { notes: ["Chủ nhật + ngày Hiến pháp Tây Ban Nha (ngày lễ): một số cửa hàng đóng cửa, nhà hàng đông — nên ăn trưa trước 14:00."] },
+  "2026-12-07": { notes: ["Nhà nguyện Hoàng gia nghỉ trưa khoảng 13:30, nên đến đó trước tiên."] },
+  "2026-12-08": { notes: ["Ngày lễ ở Tây Ban Nha (lễ Đức Mẹ Vô nhiễm): các di tích có thể đổi giờ mở cửa, nhiều cửa hàng đóng cửa."] },
+  "2026-12-09": { todo: ["Dời cuộc họp thứ Tư sang giờ khác"] },
+  "2026-12-10": { notes: ["Mang theo hộ chiếu — vé Alhambra được kiểm tra với giấy tờ tùy thân.", "Có mặt ở lối vào Cung điện Nasrid trước 10:15."] },
+  "2026-12-11": { notes: ["Ngày cuối cùng trọn vẹn ở Granada — hôm nay mua bánh pionono và quà lưu niệm."] },
+  "2026-12-12": { notes: ["Kiểm tra giờ trả xe thuê và quy định đổ xăng.", "Sáng mai Ba Mẹ bay lúc 7 giờ — xếp đồ tối nay."] },
+  "2026-12-13": { notes: ["Ba Mẹ: có mặt ở sân bay khoảng 4:30 sáng cho chuyến bay 7:00.", "Thảo & Dom: có mặt ở sân bay khoảng 1:15 chiều."] }
+};
+const VI_BLOCKS = {
+  "d1-land": { title: "Hạ cánh ở Madrid", steps: ["Ba Mẹ đến lúc 8:00 sáng", "Dom & Thảo đến lúc 8:50 sáng", "Gặp nhau ở sảnh đến"] },
+  "d1-car": { title: "Nhận xe thuê", steps: ["Quầy cho thuê xe ở sân bay"] },
+  "d1-dom": { title: "Đưa Dom về khách sạn hội nghị", steps: ["Khách sạn hội nghị của Dom"] },
+  "d1-airbnb": { title: "Nhận phòng Airbnb", steps: ["Địa chỉ: bấm thẻ taxi bên dưới (lưu trong Thông tin → Thông tin riêng)"] },
+  "d4-work": { title: "Thảo làm việc", steps: ["Ba Mẹ nghỉ ngơi hoặc đi dạo gần nhà"] },
+  "d5-flamenco": { title: "Xem flamenco ở Cueva La Faraona", steps: ["Biểu diễn bắt đầu 20:30 — có mặt trước 20:15"] },
+  "d6-alh": { title: "Vào Alhambra — pháo đài Alcazaba & vườn", steps: ["Taxi đến lối vào chính của Alhambra (Pabellón de Acceso)", "Các tháp Alcazaba & Cung điện Carlos V"] },
+  "d6-nasrid": { title: "Cung điện Nasrid — vào lúc 10:30", steps: ["Mexuar, Cung điện Comares, Sân Sư tử"] },
+  "d6-gen": { title: "Vườn Partal & Generalife", steps: ["Vườn Partal, rồi đi bộ sang Generalife"] },
+  "d6-meet": { title: "Thảo có cuộc họp", steps: ["10:00 sáng giờ Boston"] },
+  "d7-meet": { title: "Thảo có cuộc họp", steps: ["3:00 chiều giờ Boston"] },
+  "d8-out": { title: "Trả phòng Airbnb", steps: ["Để lại chìa khóa theo hướng dẫn"] },
+  "d8-car": { title: "Trả xe", steps: ["Trả xe thuê ở Madrid"] },
+  "d9-bame": { title: "Ba Mẹ bay về", steps: ["Taxi ra sân bay trước khoảng 4:30 sáng"] },
+  "d9-lunch": { title: "Ở sân bay — ăn trưa sau khi qua cửa an ninh", steps: ["Làm thủ tục & gửi hành lý"] },
+  "d9-fly": { title: "Thảo & Dom bay về Boston", steps: ["Chuyến bay lúc 4:15 chiều"] }
+};
+
+const VI_INFO = {
+  airbnbLabel: "Airbnb (Granada)",
+  flights: ["Ba Mẹ: hạ cánh ở Madrid thứ Bảy 5/12, 8:00 sáng", "Dom & Thảo: hạ cánh ở Madrid thứ Bảy 5/12, 8:50 sáng", "Ba Mẹ bay về Chủ nhật 13/12, 7:00 sáng", "Thảo & Dom bay về Chủ nhật 13/12, 4:15 chiều"],
+  packing: ["Trà, cà phê, thuốc ngủ", "E-sim", "In vé máy bay & bảo hiểm", "Hộ chiếu (cần khi vào Alhambra)", "Tai nghe (nghe thuyết minh ở Nhà nguyện Hoàng gia)", "Áo ấm cho vùng núi & buổi tối", "Giày đi bộ êm chân", "Sạc điện thoại & đầu chuyển phích cắm châu Âu"],
+  tips: ["Giờ giấc: tháng 12 Tây Ban Nha đi trước Boston 6 tiếng.", "Số khẩn cấp: 112 (cảnh sát, cấp cứu, cứu hỏa — có người nói tiếng Anh).", "Giờ ăn: trưa 14:00–16:00, tối từ 20:30. Nhà hàng thường đóng cửa giữa các bữa.", "Tapas miễn phí: ở Granada, mỗi lần gọi đồ uống sẽ được tặng kèm một đĩa tapas nhỏ.", "Tiền boa: không bắt buộc. Làm tròn tiền hoặc để lại €1–2 mỗi người là hào phóng.", "Taxi: vẫy taxi có đèn xanh hoặc đến bến taxi; đưa tài xế xem thẻ địa chỉ trong app này."]
+};
