@@ -1,0 +1,481 @@
+/* Granada 2026 — daily trip planner */
+(() => {
+  "use strict";
+
+  const TZ = "Europe/Madrid";
+  const BOSTON_OFFSET = -6; // hours, December (both on standard time)
+  const WORK_START = 15, WORK_END = 23; // Spain time = 9:00–17:00 Boston
+  const KEY = "granada2026.v1";
+
+  /* ───────── storage ───────── */
+  const S = Object.assign({ choices: {}, packed: {}, todos: {}, lastSeen: "", priv: {} }, safeParse(localStorage.getItem(KEY)));
+  function safeParse(s) { try { return JSON.parse(s) || {}; } catch { return {}; } }
+  function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+
+  /* ───────── helpers ───────── */
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const spainNow = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { date: `${p.year}-${p.month}-${p.day}`, mins: (+p.hour) * 60 + (+p.minute) };
+  };
+  const toMins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  const fmt12 = mins => { mins = ((mins % 1440) + 1440) % 1440; let h = Math.floor(mins / 60), m = mins % 60; const ap = h < 12 ? "AM" : "PM"; h = h % 12 || 12; return `${h}:${String(m).padStart(2, "0")} ${ap}`; };
+  const boston = t => fmt12(toMins(t) + BOSTON_OFFSET * 60);
+  const dateObj = d => new Date(d + "T12:00:00");
+  const longDate = d => dateObj(d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const isWeekday = d => { const x = dateObj(d).getDay(); return x >= 1 && x <= 5; };
+  const mapsApple = q => `https://maps.apple.com/?q=${encodeURIComponent(q)}`;
+  const mapsGoogle = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  // Private details (Airbnb address, flight numbers) live only in this phone's storage, never in the published files
+  const homeAddr = () => (S.priv && S.priv.address || "").trim();
+  const photo = id => PHOTOS[id] && PHOTOS[id].src;
+  const bg = id => photo(id) ? `style="background-image:url('${photo(id)}')"` : "";
+  const placeholder = id => photo(id) ? "" : (PLACES[id]?.city === "daytrip" ? "🏖️" : "🏛️");
+
+  function todayIndex() {
+    const t = spainNow().date;
+    const i = DAYS.findIndex(d => d.date === t);
+    if (i >= 0) return i;
+    return t < DAYS[0].date ? 0 : DAYS.length - 1;
+  }
+  function daysUntilTrip() {
+    const t = dateObj(spainNow().date), s = dateObj(DAYS[0].date);
+    return Math.round((s - t) / 864e5);
+  }
+
+  // A flexible block's current activity + status
+  function resolve(block) {
+    const c = S.choices[block.id];
+    const pick = c && c.pick && IDEAS[c.pick] ? c.pick : block.plan;
+    return { id: pick, idea: IDEAS[pick], state: c ? c.state : null, original: IDEAS[block.plan] };
+  }
+  function blockContent(block) {
+    if (block.kind === "flex") { const r = resolve(block); return { title: r.idea.title, sub: r.idea.sub, steps: r.idea.steps }; }
+    return { title: block.title, sub: "", steps: block.steps || [] };
+  }
+  const placesIn = steps => [...new Set(steps.filter(s => s.p).map(s => s.p))];
+
+  let speaking = null;
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return toast("Speech isn't available on this device");
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "es-ES"; u.rate = 0.85;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("es-ES")) || speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("es"));
+    if (v) u.voice = v;
+    speaking = u; speechSynthesis.speak(u);
+  }
+  function toast(msg) {
+    const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 1800);
+  }
+
+  /* ───────── state ───────── */
+  const st = { tab: "today", day: todayIndex(), foodSeg: "tapas", q: "" };
+
+  /* ───────── render: app shell ───────── */
+  const TABS = [["today", "📅", "Today"], ["places", "🏛️", "Places"], ["food", "🍽️", "Food & Buy"], ["phrases", "💬", "Phrases"], ["info", "🧳", "Info"]];
+  function render() {
+    const views = { today: viewToday, places: viewPlaces, food: viewFood, phrases: viewPhrases, info: viewInfo };
+    $("#app").innerHTML = `<main class="screen">${views[st.tab]()}</main>
+      <nav class="tabbar">${TABS.map(([k, i, l]) => `<button data-tab="${k}" class="${st.tab === k ? "on" : ""}"><span class="ico">${i}</span>${l}</button>`).join("")}</nav>`;
+    if (st.tab === "today") {
+      const on = $(".day-pill.on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
+    }
+  }
+
+  /* ───────── TODAY ───────── */
+  function viewToday() {
+    const day = DAYS[st.day];
+    const now = spainNow();
+    const isToday = now.date === day.date;
+    const until = daysUntilTrip();
+
+    const strip = `<div class="days">${DAYS.map((d, i) => {
+      const o = dateObj(d.date);
+      return `<button class="day-pill ${i === st.day ? "on" : ""} ${d.date === now.date ? "today" : ""}" data-day="${i}">
+        <div class="dow">${o.toLocaleDateString("en-US", { weekday: "short" })}</div><div class="num">${o.getDate()}</div><div class="dot"></div></button>`;
+    }).join("")}</div>`;
+
+    let banners = "";
+    if (until > 0) banners += `<div class="banner count"><span class="b-ico">✈️</span><div>Trip starts in <b>${until} day${until > 1 ? "s" : ""}</b>. Here's the plan for Day ${st.day + 1}.</div></div>`;
+    if (day.work) {
+      banners += `<div class="banner work"><span class="b-ico">💼</span><div>Thảo's Boston workday: <b>15:00–23:00</b> here (9 AM–5 PM Boston). Evenings are kept easy and close to home.</div></div>`;
+    }
+    (day.notes || []).forEach(n => banners += `<div class="banner note"><span class="b-ico">💡</span><div>${esc(n)}</div></div>`);
+    (day.todo || []).forEach((t, i) => {
+      const k = day.date + ":" + i, done = !!S.todos[k];
+      banners += `<div class="banner todo"><label><input type="checkbox" data-todo="${k}" ${done ? "checked" : ""}><span class="${done ? "done" : ""}">To do: ${esc(t)}</span></label></div>`;
+    });
+
+    // which block is "now"
+    let nowId = null;
+    if (isToday) {
+      const sorted = day.blocks.map(b => ({ id: b.id, s: toMins(b.time), e: b.end ? toMins(b.end) : null }));
+      sorted.forEach((b, i) => {
+        const e = b.e ?? (sorted[i + 1] ? sorted[i + 1].s : b.s + 90);
+        if (now.mins >= b.s && now.mins < e) nowId = b.id;
+      });
+    }
+
+    return `<div class="top"><h1>Granada 2026</h1><span class="sub">🇪🇸 ${esc(day.city)}</span></div>
+      ${strip}
+      <div class="dayhead">
+        <div class="eyebrow">Day ${st.day + 1} · ${longDate(day.date)}${isToday ? " · Today" : ""}</div>
+        <h2>${esc(day.title)}</h2>
+        <div class="vi">${esc(day.vi)}</div>
+      </div>
+      ${banners}
+      <div class="timeline">${day.blocks.map(b => blockCard(day, b, b.id === nowId)).join("")}</div>
+      <p class="muted" style="text-align:center;margin-top:18px">Times are Spain time · Boston time shown underneath</p>`;
+  }
+
+  const KIND = {
+    flex: ["flex", "🔁 Flexible"], ticket: ["ticket", "🎟️ Ticket · keep"], flight: ["flight", "✈️ Flight"],
+    booking: ["booking", "📌 Fixed"], work: ["work", "💼 Thảo works"]
+  };
+
+  function blockCard(day, b, isNow) {
+    const c = blockContent(b);
+    const [cls, label] = KIND[b.kind];
+    const places = placesIn(c.steps);
+    const sMin = toMins(b.time);
+    const inWork = (day.work || false) && b.kind !== "work" && sMin >= WORK_START * 60 && sMin < WORK_END * 60;
+
+    let footer = "";
+    if (b.kind === "flex") {
+      const r = resolve(b);
+      const nAlt = Object.values(IDEAS).filter(x => x.slot === b.slot).length - 1;
+      if (r.state === "follow") {
+        footer = `<div class="status follow"><span>✓ Following the plan</span><button data-other="${b.id}">See other ideas</button></div>`;
+      } else if (r.state === "swap") {
+        footer = `<div class="status swap"><span>↺ Changed from: ${esc(r.original.title)}</span><button data-undo="${b.id}">Back to plan</button></div>
+          <div class="actions"><button class="btn ghost small" data-other="${b.id}">Other ideas (${nAlt})</button></div>`;
+      } else {
+        footer = `<div class="actions"><button class="btn green" data-follow="${b.id}">✓ Follow plan</button><button class="btn soft" data-other="${b.id}">Other ideas (${nAlt})</button></div>`;
+      }
+    } else if (b.kind === "ticket") {
+      footer = `<div class="lock">🔒 Booked with a ticket — keep this time</div>` + (b.link ? `<div class="actions"><a class="btn ghost small" href="${esc(b.link)}" target="_blank" rel="noopener">Open booking ↗</a></div>` : "");
+    } else if (b.home) {
+      footer = `<div class="actions"><button class="btn ghost small" data-taxi="home">🚕 Show address to taxi</button>${homeAddr() ? `<a class="btn ghost small" href="${mapsApple(homeAddr())}">🗺️ Maps</a>` : ""}</div>`;
+    }
+
+    return `<div class="block ${isNow ? "now" : ""}">
+      <div class="when"><div class="t">${b.time}</div>${b.end ? `<div class="bos">– ${b.end}</div>` : ""}<div class="bos"><b>${boston(b.time)}</b><br>Boston</div></div>
+      <div class="card">
+        <span class="badge ${cls}">${label}</span>${isNow ? `<span class="badge now">Now</span>` : ""}
+        <h3>${esc(c.title)}</h3>
+        ${c.sub ? `<div class="csub">${esc(c.sub)}</div>` : ""}
+        <ul class="steps">${c.steps.map(s => stepLi(s)).join("")}</ul>
+        ${places.length ? `<div class="thumbs">${places.map(thumb).join("")}</div>` : ""}
+        ${inWork ? `<div class="overlap">💼 During Thảo's work hours — Ba Mẹ can go, or move a meeting.</div>` : ""}
+        ${footer}
+      </div></div>`;
+  }
+  function stepLi(s) {
+    if (!s.p) return `<li>${esc(s.t)}</li>`;
+    return `<li class="has-place" data-place="${s.p}">${esc(s.t)}</li>`;
+  }
+  function thumb(id) {
+    const p = PLACES[id]; if (!p) return "";
+    return `<button class="thumb" data-place="${id}"><div class="img" ${bg(id)}>${placeholder(id)}</div><div class="cap">${esc(p.es)}</div></button>`;
+  }
+
+  /* ───────── sheets ───────── */
+  function openSheet(title, html, cls = "") {
+    $("#sheet-root").innerHTML = `<div class="scrim" data-close></div>
+      <div class="sheet ${cls}" role="dialog"><div class="grab"><span class="bar"></span><span class="ttl">${esc(title)}</span><button class="close" data-close aria-label="Close">✕</button></div>${html}</div>`;
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet() { $("#sheet-root").innerHTML = ""; document.body.style.overflow = ""; }
+
+  function ideasSheet(blockId) {
+    const { block } = findBlock(blockId);
+    const r = resolve(block);
+    const list = Object.entries(IDEAS).filter(([, x]) => x.slot === block.slot)
+      .sort(([a], [b]) => (a === block.plan ? -1 : b === block.plan ? 1 : 0));
+    const { day: bday } = findBlock(blockId);
+    const isClosed = x => (x.closed || []).includes(bday.date);
+    list.sort(([, a], [, b]) => isClosed(a) - isClosed(b));
+    const usedElsewhere = id => DAYS.flatMap(d => d.blocks.filter(b => b.kind === "flex" && b.id !== blockId && resolve(b).id === id).map(() => dateObj(d.date).toLocaleDateString("en-US", { weekday: "short", day: "numeric" })));
+    const html = `<div class="body">${list.map(([id, x]) => {
+      const places = placesIn(x.steps);
+      const also = usedElsewhere(id);
+      const isCur = id === r.id;
+      const closed = isClosed(x);
+      return `<div class="idea ${isCur ? "current" : ""} ${closed ? "closed" : ""}">
+        ${id === block.plan ? `<div class="label">Original plan</div>` : ""}
+        <h3 style="margin-top:4px">${esc(x.title)}</h3>
+        <div class="csub">${esc(x.sub)}</div>
+        <div class="tags"><span class="tag ${x.effort}">${x.effort === "easy" ? "Easy" : x.effort === "moderate" ? "Some walking" : "Full day"}</span>${x.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}${also.length ? `<span class="tag">Also on ${also.join(", ")}</span>` : ""}${closed ? `<span class="tag warn">⚠️ Closed this day</span>` : ""}</div>
+        <ul class="steps">${x.steps.map(stepLi).join("")}</ul>
+        ${places.length ? `<div class="thumbs">${places.map(thumb).join("")}</div>` : ""}
+        <div class="actions">${isCur ? `<span class="btn ghost small">✓ Current choice</span>` : `<button class="btn primary" data-pick="${blockId}|${id}">Choose this</button>`}</div>
+      </div>`;
+    }).join("")}</div>`;
+    openSheet("Choose what to do", html);
+  }
+
+  function findBlock(id) {
+    for (const d of DAYS) for (const b of d.blocks) if (b.id === id) return { day: d, block: b };
+    return {};
+  }
+
+  // where is a dish/place used
+  const TAPAS = { free: ["free", "🫒 Free tapa with each drink"], order: ["order", "🍢 Tapas to order"], none: ["none", "🍽️ No tapas · meals/café"] };
+  const tapasBadge = k => TAPAS[k] ? `<span class="tp ${TAPAS[k][0]}">${TAPAS[k][1]}</span>` : "";
+  const TAPAS_NOTE = "Free tapas are the custom at Granada bars (also in Guadix and Jaén): order a drink and a small plate comes with it, a different one each round. Labels follow that custom, so check when you order.";
+  function restoCard(r) {
+    return `<div class="resto"><div class="rrow"><div class="rn">${esc(r.name)}</div><a class="btn ghost small" href="${mapsApple(r.q)}">Map</a></div>
+      ${tapasBadge(r.tapas)}
+      <div class="rnote">${esc(r.note)}</div>
+      ${r.order ? `<div class="rorder"><b>Order:</b> ${esc(r.order)}</div>` : ""}</div>`;
+  }
+  const placesForDish = dishId => Object.entries(PLACES).filter(([, p]) => (p.try || []).includes(dishId)).map(([id]) => id);
+
+  function placeSheet(id) {
+    const p = PLACES[id]; if (!p) return;
+    const ph = PHOTOS[id];
+    const paras = (p.history || "").split(/\n\n+/).map(x => `<p>${esc(x).replace(/\n/g, "<br>")}</p>`).join("");
+    const html = `
+      <div class="hero" ${bg(id)}>${placeholder(id)}${ph ? `<a class="credit" href="${esc(ph.page)}" target="_blank" rel="noopener">Photo: Wikimedia</a>` : ""}</div>
+      <div class="body">
+        <div class="pname">
+          <div class="es">${esc(p.es)}</div>
+          <div class="en"><span class="flag">EN</span>${esc(p.en)}</div>
+          <div class="vi"><span class="flag">VI</span>${esc(p.vi)}</div>
+        </div>
+        <div class="row-btns">
+          <a class="btn primary" href="${mapsApple(p.q)}">🗺️ Maps</a>
+          <button class="btn soft" data-taxi="${id}">🚕 Taxi card</button>
+          <button class="btn ghost" data-speak="${esc(p.es)}" aria-label="Say it">🔊</button>
+        </div>
+        ${p.visit ? `<div class="section"><h4>Visiting</h4><div class="visit">${esc(p.visit)}</div></div>` : ""}
+        ${paras ? `<div class="section"><h4>Lịch sử · History</h4><div class="prose">${paras}</div></div>` : ""}
+        ${p.eat && p.eat.length ? `<div class="section"><h4>Eat nearby</h4>${p.eat.map(restoCard).join("")}
+          <div class="muted">${p.eat.some(r => r.tapas === "free") ? "🫒 = order a drink and a free tapa comes with it. " : ""}Opening hours change — check Maps before going.</div></div>` : ""}
+        ${p.try && p.try.length ? `<div class="section"><h4>Try here</h4><div class="chips">${p.try.map(d => FOOD[d] ? `<button class="chip" data-dish="${d}">${esc(FOOD[d].es)}</button>` : "").join("")}</div></div>` : ""}
+        ${p.buy && p.buy.length ? `<div class="section"><h4>Buy here</h4><ul class="buy">${p.buy.map(b => `<li>🛍️ ${esc(b)}</li>`).join("")}</ul></div>` : ""}
+        ${shopsNear(id).length ? `<div class="section"><h4>Shops nearby</h4>${shopsNear(id).map(shopCard).join("")}</div>` : ""}
+        <div class="section"><a class="muted" href="${mapsGoogle(p.q)}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+      </div>`;
+    openSheet(p.es, html);
+  }
+
+  const shopsNear = id => SHOPS.filter(s => (s.near || []).includes(id));
+  function shopCard(s) {
+    return `<div class="resto shop"><div class="rrow"><div><div class="rn">${esc(s.name)}</div><div class="svi">${esc(s.vi)}</div></div><a class="btn ghost small" href="${mapsApple(s.q)}">Map</a></div>
+      <div class="saddr">📍 ${esc(s.addr)}</div>
+      <div class="rnote">${esc(s.what)}</div>
+      ${s.hours ? `<div class="rorder"><b>Hours:</b> ${esc(s.hours)}</div>` : ""}</div>`;
+  }
+
+  function dishSheet(id) {
+    const d = FOOD[id]; if (!d) return;
+    const where = placesForDish(id);
+    openSheet(d.es, `<div class="body">
+      <div class="dish"><div class="dtop"><div><div class="des">${esc(d.es)}</div><div class="den">${esc(d.en)}</div><div class="dvi">${esc(d.vi)}</div></div><button class="speak" data-speak="${esc(d.es)}">🔊</button></div>
+      <div class="ddesc">${esc(d.desc)}</div></div>
+      ${where.length ? `<div class="section"><h4>Where to try it</h4>${where.map(placeRow).join("")}</div>` : ""}
+      <button class="btn soft block" data-show="${esc(d.es)}|${esc("Quiero pedir:")}|${esc(d.en)}">Show to the waiter</button>
+    </div>`);
+  }
+
+  function bigShow(main, lead = "", sub = "") {
+    const el = document.createElement("div");
+    el.className = "big-show";
+    el.innerHTML = `${lead ? `<div class="bs-lead">${esc(lead)}</div>` : ""}<div class="bs-main">${esc(main)}</div>${sub ? `<div class="bs-sub">${esc(sub)}</div>` : ""}
+      <button class="btn primary bs-close">Done</button>`;
+    el.querySelector(".bs-close").onclick = () => el.remove();
+    document.body.appendChild(el);
+  }
+  function taxiCard(id) {
+    if (id === "home") {
+      if (!homeAddr()) { closeSheet(); st.tab = "info"; render(); window.scrollTo(0, 0); toast("Add the Airbnb address first"); return; }
+      return bigShow(homeAddr(), "Por favor, lléveme a esta dirección:", "Gracias 🙏");
+    }
+    const p = PLACES[id];
+    bigShow(p.es, "Por favor, lléveme a:", p.q !== p.es ? p.q : "Gracias 🙏");
+  }
+
+  function morningPopup() {
+    const i = todayIndex(), day = DAYS[i];
+    const now = spainNow();
+    const onTrip = now.date >= DAYS[0].date && now.date <= DAYS[DAYS.length - 1].date;
+    const icon = { flex: "🔁", ticket: "🎟️", flight: "✈️", booking: "📌", work: "💼" };
+    const hasFlex = day.blocks.some(b => b.kind === "flex");
+    openSheet(onTrip ? "Today's plan" : "Coming up", `<div class="body morning">
+      <div class="mh"><div class="sun">${onTrip ? "☀️" : "✈️"}</div>
+        <h2>${onTrip ? "¡Buenos días!" : `Trip starts in ${daysUntilTrip()} day${daysUntilTrip() === 1 ? "" : "s"}`}</h2>
+        <div class="muted" style="font-size:15px;margin-top:4px">Day ${i + 1} · ${longDate(day.date)}<br><b style="color:var(--ink)">${esc(day.title)}</b> · ${esc(day.vi)}</div></div>
+      <div class="mlist">${day.blocks.map(b => `<div class="mitem"><span class="mt">${b.time}</span><span class="mi">${icon[b.kind]}</span><span>${esc(blockContent(b).title)}</span></div>`).join("")}</div>
+      ${hasFlex ? `<button class="btn green block" data-follow-day="${i}">✓ Follow today's plan</button>
+      <button class="btn ghost block" style="margin-top:8px" data-close>Let me look at other ideas</button>` : `<button class="btn primary block" data-close>Let's go</button>`}
+    </div>`);
+  }
+  function maybeMorning() {
+    const t = spainNow().date;
+    if (S.lastSeen !== t) {
+      S.lastSeen = t; save();
+      st.day = todayIndex(); st.tab = "today"; render();
+      morningPopup();
+    }
+  }
+
+  /* ───────── PLACES ───────── */
+  function placeRow(id) {
+    const p = PLACES[id];
+    return `<button class="prow" data-place="${id}"><div class="img" ${bg(id)}>${placeholder(id)}</div>
+      <div><div class="t1">${esc(p.es)}</div><div class="t2">${esc(p.en)}</div><div class="t3">${esc(p.vi)}</div></div></button>`;
+  }
+  function viewPlaces() {
+    const groups = [["granada", "Granada"], ["daytrip", "Day trips"], ["road", "On the road"], ["madrid", "Madrid"]];
+    const q = st.q.trim().toLowerCase();
+    const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    const match = p => !q || norm([p.es, p.en, p.vi].join(" ")).includes(norm(q));
+    return `<div class="top"><h1>Places</h1><span class="sub">${Object.keys(PLACES).length} places</span></div>
+      <input class="search" id="q" placeholder="Search in Spanish, English or Vietnamese" value="${esc(st.q)}" autocomplete="off">
+      ${groups.map(([k, label]) => {
+        const ids = Object.keys(PLACES).filter(id => PLACES[id].city === k && match(PLACES[id]));
+        return ids.length ? `<div class="group-h">${label}</div>${ids.map(placeRow).join("")}` : "";
+      }).join("")}`;
+  }
+
+  /* ───────── FOOD & BUY ───────── */
+  function viewFood() {
+    const segs = [["tapas", "🫒 Tapas bars"], ["dishes", "🍤 Dishes"], ["sweets", "🍩 Sweets"], ["drinks", "🍷 Drinks"], ["avoid", "🚫 No lamb"], ["buy", "🛍️ Souvenirs"], ["shops", "🛒 Shops"]];
+    let body = "";
+    const dishCard = ([id, d]) => {
+      const where = placesForDish(id).map(pid => PLACES[pid].es);
+      return `<div class="dish"><div class="dtop"><div><div class="des">${esc(d.es)}</div><div class="den">${esc(d.en)}</div><div class="dvi">${esc(d.vi)}</div></div>
+        <button class="speak" data-speak="${esc(d.es)}" aria-label="Say it">🔊</button></div>
+        <div class="ddesc">${esc(d.desc)}</div>
+        ${where.length ? `<div class="where">📍 ${esc(where.slice(0, 4).join(" · "))}${where.length > 4 ? " …" : ""}</div>` : ""}
+        <div class="actions"><button class="btn ghost small" data-show="${esc(d.es)}|Quiero pedir:|${esc(d.en)}">Show to waiter</button></div></div>`;
+    };
+    const kindMap = { dishes: "dish", sweets: "sweet", drinks: "drink" };
+    if (kindMap[st.foodSeg]) {
+      body = Object.entries(FOOD).filter(([, d]) => d.kind === kindMap[st.foodSeg]).map(dishCard).join("");
+    } else if (st.foodSeg === "avoid") {
+      body = `<div class="avoid"><h3>🐑 No lamb — watch for these words on menus</h3>
+        ${AVOID.map(a => `<div class="ar"><b>${esc(a.es)}</b><br>${esc(a.en)}<span class="avi">${esc(a.vi)}</span></div>`).join("")}</div>
+        <div class="section"><h4>Ask the waiter</h4>
+        ${["No como cordero", "¿Lleva cordero?"].map(es => { const p = PHRASES.find(x => x.es === es); return phraseCard(p); }).join("")}</div>
+        <p class="muted">Safe bets: pork (cerdo), ham (jamón), chicken (pollo), beef (ternera), fish (pescado), seafood (marisco). "Queso manchego" is sheep's-milk cheese, not meat.</p>`;
+    } else if (st.foodSeg === "tapas") {
+      const seen = new Set(), groups = [["granada", "Granada"], ["daytrip", "Day trips"], ["road", "On the road"], ["madrid", "Madrid"]];
+      const rows = k => Object.entries(PLACES).filter(([, p]) => p.city === k).flatMap(([id, p]) => (p.eat || []).filter(r => r.tapas !== "none" && !seen.has(r.name) && seen.add(r.name)).map(r => ({ r, id, p })));
+      body = `<div class="banner note"><span class="b-ico">🫒</span><div>${esc(TAPAS_NOTE)}</div></div>`
+        + groups.map(([k, label]) => { const list = rows(k).sort((a, b) => (a.r.tapas === "free" ? 0 : 1) - (b.r.tapas === "free" ? 0 : 1)); return list.length ? `<div class="group-h">${label}</div>${list.map(({ r, id, p }) => restoCard(r).replace('<div class="rnote">', `<button class="tnear" data-place="${id}">📍 ${esc(p.es)}</button><div class="rnote">`)).join("")}` : ""; }).join("")
+        + `<p class="muted">Restaurants, cafés and tea houses without tapas are listed on each place's page.</p>`;
+    } else if (st.foodSeg === "shops") {
+      body = `<div class="banner note"><span class="b-ico">📅</span><div>${esc(SHOP_TIP)}</div></div>`
+        + SHOP_GROUPS.map(([g, label]) => { const list = SHOPS.filter(s => s.group === g); return list.length ? `<div class="group-h">${label}</div>${list.map(shopCard).join("")}` : ""; }).join("")
+        + `<p class="muted">Hours are from guides and store listings and change, especially in December. Check Maps before you go.</p>`;
+    } else {
+      body = SOUVENIRS.map(s => `<div class="dish"><div class="des">${esc(s.name)}</div><div class="dvi">${esc(s.vi)}</div>
+        <div class="ddesc">${esc(s.note)}</div><div class="where">📍 ${esc(s.where)}</div></div>`).join("")
+        + `<div class="banner note" style="margin-top:12px"><span class="b-ico">🛃</span><div>${esc(CUSTOMS_NOTE)}</div></div>`;
+    }
+    return `<div class="top"><h1>Food & Buy</h1><span class="sub">Free tapa with every drink</span></div>
+      <div class="seg">${segs.map(([k, l]) => `<button data-seg="${k}" class="${st.foodSeg === k ? "on" : ""}">${l}</button>`).join("")}</div>${body}`;
+  }
+
+  /* ───────── PHRASES ───────── */
+  function phraseCard(p) {
+    return `<div class="phrase"><div class="pt" data-show="${esc(p.es)}||${esc(p.en)}"><div class="pes">${esc(p.es)}</div><div class="psay">${esc(p.say)}</div>
+      <div class="pen">${esc(p.en)}</div><div class="pvi">${esc(p.vi)}</div></div>
+      <button class="speak" data-speak="${esc(p.es)}" aria-label="Say it">🔊</button></div>`;
+  }
+  function viewPhrases() {
+    const groups = [...new Set(PHRASES.map(p => p.group))];
+    return `<div class="top"><h1>Phrases</h1><span class="sub">🔊 tap to hear</span></div>
+      <p class="muted" style="margin:-4px 2px 6px">Tap 🔊 to hear it in Spanish. Tap the text to show it full screen.</p>
+      ${groups.map(g => `<div class="group-h">${g}</div>${PHRASES.filter(p => p.group === g).map(phraseCard).join("")}`).join("")}`;
+  }
+
+  /* ───────── INFO ───────── */
+  function viewInfo() {
+    return `<div class="top"><h1>Trip info</h1></div>
+      <div class="info-card"><h3>🔒 My private details</h3>
+        <div class="muted" style="font-size:14px">Saved only on this phone, not on the website. Type them once on each phone.</div>
+        <label class="pf">🏠 ${esc(INFO.airbnb.label)} address<input id="pv-address" value="${esc(homeAddr())}" placeholder="Street, number, postcode, Granada" autocomplete="off"></label>
+        <label class="pf">✈️ Flight numbers & bookings<textarea id="pv-notes" rows="3" placeholder="e.g. flight numbers, car rental booking">${esc(S.priv.notes || "")}</textarea></label>
+        <div class="actions"><button class="btn green small" id="pv-save">Save</button>${homeAddr() ? `<button class="btn primary small" data-taxi="home">🚕 Taxi card</button><a class="btn ghost small" href="${mapsApple(homeAddr())}">🗺️ Maps</a>` : ""}</div></div>
+      <div class="info-card"><h3>✈️ Flights</h3><ul>${INFO.flights.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
+      <div class="info-card"><h3>💃 Flamenco — Cueva La Faraona</h3><div>Wed 9 Dec, 20:30</div><div class="actions"><a class="btn ghost small" href="${esc(INFO.flamenco)}" target="_blank" rel="noopener">Booking page ↗</a></div></div>
+      <div class="info-card"><h3>💡 Good to know</h3><ul>${INFO.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+      <div class="info-card"><h3>🧳 To bring</h3>${INFO.packing.map((p, i) => { const on = !!S.packed[i]; return `<label class="check ${on ? "done" : ""}"><input type="checkbox" data-pack="${i}" ${on ? "checked" : ""}><span>${esc(p)}</span></label>`; }).join("")}</div>
+      <div class="info-card"><h3>📷 Photos offline</h3><div class="muted" style="font-size:14px">Photos load from Wikimedia. Tap once on Wi-Fi so every photo works without signal.</div>
+        <div class="actions"><button class="btn green small" id="cache-photos">Save all photos for offline</button></div></div>
+      <div class="info-card"><h3>⏰ Morning reminder</h3><div style="font-size:14px">The app shows today's plan the first time you open it each day. For a reminder: open the <b>Shortcuts</b> app → <b>Automation</b> → <b>+</b> → <b>Time of Day</b> 8:00 AM, Daily, <b>Run Immediately</b> → action <b>Open App</b> → pick <b>Granada</b>.</div></div>
+      <div class="info-card"><h3>↺ Reset</h3><div class="muted" style="font-size:14px">Clear all "Follow plan / Other ideas" choices.</div><div class="actions"><button class="btn ghost small" id="reset">Reset my choices</button><button class="btn ghost small" id="show-morning">Show today's popup</button></div></div>
+      <p class="muted" style="text-align:center">Restaurant info is from travel guides and can change. Photos: Wikipedia / Wikimedia Commons (CC licenses).</p>`;
+  }
+
+  async function cachePhotos(btn) {
+    const urls = Object.values(PHOTOS).map(p => p.src);
+    let ok = 0;
+    btn.disabled = true;
+    try {
+      const cache = await caches.open("photos-v1");
+      for (const u of urls) {
+        try {
+          if (!(await cache.match(u))) { const r = await fetch(u, { mode: "no-cors" }); await cache.put(u, r); }
+          ok++;
+        } catch { /* skip */ }
+        btn.textContent = `Saving… ${ok}/${urls.length}`;
+      }
+      btn.textContent = `✓ ${ok}/${urls.length} photos saved`;
+    } catch { btn.textContent = "Couldn't save — try again on Wi-Fi"; btn.disabled = false; }
+  }
+
+  /* ───────── events ───────── */
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-tab],[data-day],[data-follow],[data-other],[data-undo],[data-pick],[data-place],[data-close],[data-taxi],[data-speak],[data-dish],[data-show],[data-seg],[data-follow-day],#cache-photos,#reset,#show-morning,#pv-save");
+    if (!t) return;
+    const d = t.dataset;
+    if (d.tab) { st.tab = d.tab; closeSheet(); render(); window.scrollTo(0, 0); return; }
+    if (d.day) { st.day = +d.day; render(); return; }
+    if (d.follow) { S.choices[d.follow] = { state: "follow", pick: findBlock(d.follow).block.plan }; save(); render(); toast("✓ Following the plan"); return; }
+    if (d.followDay) { DAYS[+d.followDay].blocks.filter(b => b.kind === "flex" && !S.choices[b.id]).forEach(b => S.choices[b.id] = { state: "follow", pick: b.plan }); save(); closeSheet(); render(); toast("✓ Today's plan set"); return; }
+    if (d.other) { ideasSheet(d.other); return; }
+    if (d.undo) { S.choices[d.undo] = { state: "follow", pick: findBlock(d.undo).block.plan }; save(); render(); return; }
+    if (d.pick) {
+      const [bid, iid] = d.pick.split("|"); const b = findBlock(bid).block;
+      S.choices[bid] = { state: iid === b.plan ? "follow" : "swap", pick: iid }; save(); closeSheet(); render(); toast("Plan updated"); return;
+    }
+    if (d.place) { e.preventDefault(); placeSheet(d.place); return; }
+    if (d.close !== undefined) { closeSheet(); return; }
+    if (d.taxi) { taxiCard(d.taxi); return; }
+    if (d.speak) { e.stopPropagation(); speak(d.speak); return; }
+    if (d.dish) { dishSheet(d.dish); return; }
+    if (d.show) { const [main, lead, sub] = d.show.split("|"); bigShow(main, lead, sub); return; }
+    if (d.seg) { st.foodSeg = d.seg; render(); return; }
+    if (t.id === "cache-photos") { cachePhotos(t); return; }
+    if (t.id === "reset") { if (confirm("Clear all your plan choices?")) { S.choices = {}; save(); toast("Choices cleared"); } return; }
+    if (t.id === "show-morning") { morningPopup(); return; }
+    if (t.id === "pv-save") { S.priv = { address: $("#pv-address").value.trim(), notes: $("#pv-notes").value.trim() }; save(); render(); toast("✓ Saved on this phone"); return; }
+  });
+  document.addEventListener("change", e => {
+    const d = e.target.dataset;
+    if (d.pack !== undefined) { S.packed[d.pack] = e.target.checked; save(); render(); }
+    if (d.todo) { S.todos[d.todo] = e.target.checked; save(); render(); }
+  });
+  document.addEventListener("input", e => {
+    if (e.target.id === "q") {
+      st.q = e.target.value; const pos = e.target.selectionStart; render();
+      const q = $("#q"); q.focus(); q.setSelectionRange(pos, pos);
+    }
+  });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { maybeMorning(); if (st.tab === "today") render(); } });
+  if ("speechSynthesis" in window) speechSynthesis.getVoices();
+
+  render();
+  maybeMorning();
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+})();
