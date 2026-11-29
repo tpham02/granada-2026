@@ -71,6 +71,78 @@
     document.body.appendChild(t); setTimeout(() => t.remove(), 1800);
   }
 
+  /* ───────── private documents: IndexedDB, this phone only ───────── */
+  const DOCDB = "granada2026-docs";
+  function idb() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open(DOCDB, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("docs", { keyPath: "id" });
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+  }
+  async function docsTx(mode, fn) {
+    const db = await idb();
+    return new Promise((res, rej) => {
+      const tx = db.transaction("docs", mode), req = fn(tx.objectStore("docs"));
+      tx.oncomplete = () => res(req.result); tx.onerror = () => rej(tx.error);
+    });
+  }
+  let DOCS = []; // metadata only; file bytes stay in IndexedDB
+  async function loadDocs() {
+    try { DOCS = (await docsTx("readonly", s => s.getAll())).map(({ data, ...m }) => m).sort((a, b) => a.added - b.added); }
+    catch { DOCS = []; }
+  }
+  async function addDocs(files) {
+    let n = 0;
+    for (const f of files) {
+      const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+      if (!isPdf && !f.type.startsWith("image/")) { toast("Only PDFs and photos can be added"); continue; }
+      const data = await f.arrayBuffer();
+      await docsTx("readwrite", s => s.put({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name: f.name, title: f.name.replace(/\.[^.]+$/, ""), type: isPdf ? "application/pdf" : f.type, size: f.size, added: Date.now(), data }));
+      n++;
+    }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    await loadDocs(); render();
+    if (n) toast(`✓ Saved ${n} document${n > 1 ? "s" : ""} on this phone`);
+  }
+  const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+  function docRows() {
+    if (!DOCS.length) return `<div class="muted" style="font-size:14px;margin-top:8px">No documents yet.</div>`;
+    return DOCS.map(d => `<div class="docrow"><button class="doc-open" data-doc="${d.id}"><span class="dico">${d.type === "application/pdf" ? "📄" : "🖼️"}</span><span class="dtxt"><b>${esc(d.title)}</b><small>${esc(kb(d.size))} · tap to open</small></span></button>
+      <button class="doc-act" data-doc-ren="${d.id}" aria-label="Rename">✎</button><button class="doc-act" data-doc-del="${d.id}" aria-label="Remove">✕</button></div>`).join("");
+  }
+  function docsSheet() {
+    openSheet("My documents", `<div class="body">${docRows()}<p class="muted" style="font-size:13px">Add or remove documents in the Info tab.</p></div>`);
+  }
+  async function openDoc(id) {
+    const d = await docsTx("readonly", s => s.get(id)); if (!d) return;
+    const el = document.createElement("div"); el.className = "doc-view";
+    el.innerHTML = `<div class="dv-bar"><div class="dv-title">${esc(d.title)}</div><button class="btn primary small dv-close">Done</button></div><div class="dv-pages"><div class="muted dv-msg">Opening…</div></div>`;
+    el.querySelector(".dv-close").onclick = () => { el.remove(); document.body.style.overflow = ""; };
+    document.body.appendChild(el); document.body.style.overflow = "hidden";
+    const pages = el.querySelector(".dv-pages");
+    if (d.type.startsWith("image/")) { pages.innerHTML = `<img src="${URL.createObjectURL(new Blob([d.data], { type: d.type }))}" alt="">`; return; }
+    try {
+      const pdfjs = await import("./vendor/pdfjs/pdf.min.mjs");
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL("vendor/pdfjs/pdf.worker.min.mjs", location.href).href;
+      const pdf = await pdfjs.getDocument({ data: new Uint8Array(d.data) }).promise;
+      pages.innerHTML = "";
+      const cssW = pages.clientWidth - 16;
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const w1 = page.getViewport({ scale: 1 }).width;
+        const px = Math.min(cssW * Math.min(window.devicePixelRatio || 1, 3) * 1.5, 2600); // sharp enough to pinch-zoom
+        const vp = page.getViewport({ scale: px / w1 });
+        const c = document.createElement("canvas");
+        c.width = Math.floor(vp.width); c.height = Math.floor(vp.height); c.style.width = cssW + "px";
+        pages.appendChild(c);
+        await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+      }
+    } catch (e) {
+      pages.innerHTML = `<div class="muted dv-msg">Couldn't open this PDF. (${esc(e && e.message || e)})</div>`;
+    }
+  }
+
   /* ───────── state ───────── */
   const st = { tab: "today", day: todayIndex(), foodSeg: "tapas", q: "" };
 
@@ -161,6 +233,7 @@
       footer = `<div class="actions"><button class="btn ghost small" data-taxi="home">🚕 Show address to taxi</button>${homeAddr() ? `<a class="btn ghost small" href="${mapsApple(homeAddr())}">🗺️ Maps</a>` : ""}</div>`;
     }
 
+    if ((b.kind === "flight" || b.kind === "ticket") && DOCS.length) footer += `<div class="actions"><button class="btn ghost small" data-docs="1">📄 My documents</button></div>`;
     return `<div class="block ${isNow ? "now" : ""}">
       <div class="when"><div class="t">${b.time}</div>${b.end ? `<div class="bos">– ${b.end}</div>` : ""}<div class="bos"><b>${boston(b.time)}</b><br>Boston</div></div>
       <div class="card">
@@ -398,6 +471,10 @@
   /* ───────── INFO ───────── */
   function viewInfo() {
     return `<div class="top"><h1>Trip info</h1></div>
+      <div class="info-card"><h3>📄 My documents</h3>
+        <div class="muted" style="font-size:14px">Tickets, bookings, insurance. Saved only on this phone (not on the website) and they open without internet.</div>
+        ${docRows()}
+        <div class="actions"><label class="btn green small filebtn">＋ Add PDF or photo<input type="file" id="doc-file" accept="application/pdf,image/*" multiple></label></div></div>
       <div class="info-card"><h3>🔒 My private details</h3>
         <div class="muted" style="font-size:14px">Saved only on this phone, not on the website. Type them once on each phone.</div>
         <label class="pf">🏠 ${esc(INFO.airbnb.label)} address<input id="pv-address" value="${esc(homeAddr())}" placeholder="Street, number, postcode, Granada" autocomplete="off"></label>
@@ -433,7 +510,7 @@
 
   /* ───────── events ───────── */
   document.addEventListener("click", e => {
-    const t = e.target.closest("[data-tab],[data-day],[data-follow],[data-other],[data-undo],[data-pick],[data-place],[data-close],[data-taxi],[data-speak],[data-dish],[data-show],[data-seg],[data-follow-day],#cache-photos,#reset,#show-morning,#pv-save");
+    const t = e.target.closest("[data-tab],[data-day],[data-follow],[data-other],[data-undo],[data-pick],[data-place],[data-close],[data-taxi],[data-speak],[data-dish],[data-show],[data-seg],[data-follow-day],#cache-photos,#reset,#show-morning,#pv-save,[data-doc],[data-doc-del],[data-doc-ren],[data-docs]");
     if (!t) return;
     const d = t.dataset;
     if (d.tab) { st.tab = d.tab; closeSheet(); render(); window.scrollTo(0, 0); return; }
@@ -446,6 +523,10 @@
       const [bid, iid] = d.pick.split("|"); const b = findBlock(bid).block;
       S.choices[bid] = { state: iid === b.plan ? "follow" : "swap", pick: iid }; save(); closeSheet(); render(); toast("Plan updated"); return;
     }
+    if (d.docDel) { const x = DOCS.find(z => z.id === d.docDel); if (x && confirm(`Remove "${x.title}" from this phone?`)) docsTx("readwrite", s => s.delete(d.docDel)).then(loadDocs).then(() => { closeSheet(); render(); toast("Removed"); }); return; }
+    if (d.docRen) { const x = DOCS.find(z => z.id === d.docRen); const v = x && prompt("Name this document", x.title); if (v && v.trim()) docsTx("readonly", s => s.get(d.docRen)).then(full => docsTx("readwrite", s => s.put({ ...full, title: v.trim() }))).then(loadDocs).then(render); return; }
+    if (d.doc) { openDoc(d.doc); return; }
+    if (d.docs) { docsSheet(); return; }
     if (d.place) { e.preventDefault(); placeSheet(d.place); return; }
     if (d.close !== undefined) { closeSheet(); return; }
     if (d.taxi) { taxiCard(d.taxi); return; }
@@ -462,6 +543,7 @@
     const d = e.target.dataset;
     if (d.pack !== undefined) { S.packed[d.pack] = e.target.checked; save(); render(); }
     if (d.todo) { S.todos[d.todo] = e.target.checked; save(); render(); }
+    if (e.target.id === "doc-file" && e.target.files.length) addDocs([...e.target.files]);
   });
   document.addEventListener("input", e => {
     if (e.target.id === "q") {
@@ -474,6 +556,7 @@
 
   render();
   maybeMorning();
+  loadDocs().then(() => { if (DOCS.length) render(); });
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("sw.js").catch(() => {});
