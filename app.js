@@ -55,7 +55,7 @@
     "Removed": "Đã xóa", "Name this document": "Đặt tên cho giấy tờ này", "Clear all your plan choices?": "Xóa mọi lựa chọn kế hoạch?", "Choices cleared": "Đã xóa lựa chọn",
     "✓ Saved on this phone": "✓ Đã lưu trên điện thoại này", "Only PDFs and photos can be added": "Chỉ thêm được PDF và ảnh", "No documents yet.": "Chưa có giấy tờ nào.",
     "tap to open": "bấm để mở", "My documents": "Giấy tờ của tôi", "Add or remove documents in the Info tab.": "Thêm hoặc xóa giấy tờ ở mục Thông tin.",
-    "Opening…": "Đang mở…", "Couldn't open this PDF.": "Không mở được tệp PDF này.", "Speech isn't available on this device": "Thiết bị này không đọc được"
+    "Opening…": "Đang mở…", "Couldn't open this PDF.": "Không mở được tệp PDF này.", "Speech isn't available on this device": "Thiết bị này không đọc được", "Do it here": "Làm ngày này"
   };
   const T = s => (LANG === "vi" && UI_VI[s] != null ? UI_VI[s] : s);
   const LOC = () => (LANG === "vi" ? "vi-VN" : "en-US");
@@ -71,6 +71,10 @@
     today: () => (LANG === "vi" ? " · Hôm nay" : " · Today"),
     changed: t => (LANG === "vi" ? "↺ Đã đổi từ: " : "↺ Changed from: ") + t,
     otherIdeas: n => (LANG === "vi" ? `Ý tưởng khác (${n})` : `Other ideas (${n})`),
+    backupFrom: d => LANG === "vi" ? `📌 Dự phòng — bị bỏ ngày ${d}` : `📌 Backup — skipped on ${d}`,
+    savedFor: d => LANG === "vi" ? `📌 Kế hoạch gốc đã chuyển thành dự phòng cho ngày ${d}` : `📌 The original plan is now a backup on ${d}`,
+    movedToast: (t, d) => LANG === "vi" ? `📌 "${t}" đã chuyển sang dự phòng ngày ${d}` : `📌 "${t}" moved to a backup on ${d}`,
+    noFit: daytrip => LANG === "vi" ? (daytrip ? "Chuyến đi cả ngày cần một ngày trống, mà không còn ngày nào trống. Vẫn có trong Ý tưởng khác." : "Không còn ngày nào phù hợp. Vẫn có trong Ý tưởng khác.") : (daytrip ? "A full-day trip needs a free day, and no other day has one. It stays in Other ideas." : "No other day fits this one. It stays in Other ideas."),
     alsoOn: d => (LANG === "vi" ? "Cũng chọn ngày " : "Also on ") + d,
     places: n => LANG === "vi" ? `${n} địa điểm` : `${n} places`,
     savedDocs: n => LANG === "vi" ? `✓ Đã lưu ${n} giấy tờ trên điện thoại này` : `✓ Saved ${plural(n, "document")} on this phone`,
@@ -167,6 +171,35 @@
     const pick = c && c.pick && IDEAS[c.pick] ? c.pick : block.plan;
     return { id: pick, idea: IDEAS[pick], state: c ? c.state : null, original: IDEAS[block.plan] };
   }
+  // Skipped plans are offered as a backup on the best other day (same time of day, open, light walking)
+  const NO_RESCUE = new Set(["am-slow", "pm-rest", "lunch-home", "eve-home", "trip-stay"]);
+  const RESCUE_SLOTS = new Set(["daytrip", "gr-morning", "gr-afternoon", "gr-lunch", "gr-evening"]);
+  const FITS = { "trip-alhambra-free": ["am-alhambra-south"], "am-carmen": ["pm-carmen"], "pm-carmen": ["am-carmen"], "am-botanico": ["pm-botanico"], "pm-botanico": ["am-botanico"], "am-salon": ["pm-salon"], "pm-salon": ["am-salon"] };
+  function backupPlan() {
+    const flex = DAYS.flatMap((d, di) => d.blocks.filter(b => b.kind === "flex").map(b => ({ d, di, b, cur: resolve(b).id })));
+    const inUse = new Set(flex.map(x => x.cur));
+    const from = spainNow().date, taken = {}, out = { byBlock: {}, bySource: {} };
+    flex.filter(x => S.choices[x.b.id] && S.choices[x.b.id].state === "swap" && RESCUE_SLOTS.has(x.b.slot) && !NO_RESCUE.has(x.b.plan)).forEach(src => {
+      const forms = [src.b.plan, ...(FITS[src.b.plan] || [])];
+      if (forms.some(f => inUse.has(f))) return; // it's still happening on some day
+      let best = null;
+      flex.forEach(t => {
+        if (t.d.date < from || t.d.date === src.d.date) return;
+        const form = forms.find(f => IDEAS[f].slot === t.b.slot);
+        if (!form || (IDEAS[form].closed || []).includes(t.d.date)) return;
+        const busy = t.d.blocks.some(o => o !== t.b && (o.kind === "ticket" || (o.kind === "flex" && resolve(o).idea.effort !== "easy")));
+        // earliest day wins; avoid two walking-heavy outings in one day (Ba can't walk a lot), days you already changed, and doubling up
+        const score = t.di + (t.d.date < src.d.date ? 3 : 0) + (IDEAS[form].effort !== "easy" && busy ? 25 : 0) + (S.choices[t.b.id] && S.choices[t.b.id].state === "swap" ? 10 : 0) + (taken[t.b.id] ? 5 : 0) - (NO_RESCUE.has(t.cur) ? 0.5 : 0);
+        if (!best || score < best.score) best = { score, t, form };
+      });
+      const info = { src, id: src.b.plan, form: best && best.form, target: best && best.t };
+      out.bySource[src.b.id] = info;
+      if (best) { taken[best.t.b.id] = 1; (out.byBlock[best.t.b.id] = out.byBlock[best.t.b.id] || []).push(info); }
+    });
+    return out;
+  }
+  const shortDay = date => { const o = dateObj(date); return LANG === "vi" ? `${o.getDate()}/12` : `${o.toLocaleDateString("en-US", { weekday: "short" })} ${o.getDate()}`; };
+
   function blockContent(block) {
     if (block.kind === "flex") { const r = resolve(block); return { title: r.idea.title, sub: r.idea.sub, steps: r.idea.steps }; }
     return { title: block.title, sub: "", steps: block.steps || [] };
@@ -185,7 +218,7 @@
   }
   function toast(msg) {
     const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
-    document.body.appendChild(t); setTimeout(() => t.remove(), 1800);
+    document.body.appendChild(t); setTimeout(() => t.remove(), msg.length > 40 ? 4000 : 1800);
   }
 
   /* ───────── private documents: IndexedDB, this phone only ───────── */
@@ -325,7 +358,7 @@
     booking: ["booking", "📌 Fixed"], work: ["work", "💼 Thảo works"]
   };
 
-  function blockCard(day, b, isNow) {
+  function blockCard(day, b, isNow, BK = backupPlan()) {
     const c = blockContent(b);
     const [cls, label0] = KIND[b.kind]; const label = T(label0);
     const places = placesIn(c.steps);
@@ -336,14 +369,18 @@
     if (b.kind === "flex") {
       const r = resolve(b);
       const nAlt = Object.values(IDEAS).filter(x => x.slot === b.slot).length - 1;
+      const bkHtml = (BK.byBlock[b.id] || []).filter(i => r.id !== i.form).map(i => `<div class="backup"><div class="bk-h">${esc(TF.backupFrom(shortDay(i.src.d.date)))}</div><div class="bk-t">${esc(IDEAS[i.form].title)}</div><button class="btn soft small" data-pick="${b.id}|${i.form}">${T("Do it here")}</button></div>`).join("");
       if (r.state === "follow") {
         footer = `<div class="status follow"><span>${T("✓ Following the plan")}</span><button data-other="${b.id}">${T("See other ideas")}</button></div>`;
       } else if (r.state === "swap") {
+        const sv = BK.bySource[b.id];
         footer = `<div class="status swap"><span>${esc(TF.changed(r.original.title))}</span><button data-undo="${b.id}">${T("Back to plan")}</button></div>
+          ${sv ? `<div class="bk-note">${esc(sv.target ? TF.savedFor(shortDay(sv.target.d.date)) : TF.noFit(b.slot === "daytrip"))}</div>` : ""}
           <div class="actions"><button class="btn ghost small" data-other="${b.id}">${TF.otherIdeas(nAlt)}</button></div>`;
       } else {
         footer = `<div class="actions"><button class="btn green" data-follow="${b.id}">${T("✓ Follow plan")}</button><button class="btn soft" data-other="${b.id}">${TF.otherIdeas(nAlt)}</button></div>`;
       }
+      footer += bkHtml;
     } else if (b.kind === "ticket") {
       footer = `<div class="lock">${T("🔒 Booked with a ticket — keep this time")}</div>` + (b.link ? `<div class="actions"><a class="btn ghost small" href="${esc(b.link)}" target="_blank" rel="noopener">${T("Open booking ↗")}</a></div>` : "");
     } else if (b.home) {
@@ -387,15 +424,17 @@
       .sort(([a], [b]) => (a === block.plan ? -1 : b === block.plan ? 1 : 0));
     const { day: bday } = findBlock(blockId);
     const isClosed = x => (x.closed || []).includes(bday.date);
-    list.sort(([, a], [, b]) => isClosed(a) - isClosed(b));
-    const usedElsewhere = id => DAYS.flatMap(d => d.blocks.filter(b => b.kind === "flex" && b.id !== blockId && resolve(b).id === id).map(() => LANG === "vi" ? `${dateObj(d.date).getDate()}/12` : dateObj(d.date).toLocaleDateString("en-US", { weekday: "short", day: "numeric" })));
+    const bks = {}; (backupPlan().byBlock[blockId] || []).forEach(i => bks[i.form] = i);
+    const rank = ([id, x]) => (id === block.plan ? 0 : bks[id] ? 1 : 2) + (isClosed(x) ? 3 : 0);
+    list.sort((a, b) => rank(a) - rank(b));
+    const usedElsewhere = id => DAYS.flatMap(d => d.blocks.filter(b => b.kind === "flex" && b.id !== blockId && resolve(b).id === id).map(() => shortDay(d.date)));
     const html = `<div class="body">${list.map(([id, x]) => {
       const places = placesIn(x.steps);
       const also = usedElsewhere(id);
       const isCur = id === r.id;
       const closed = isClosed(x);
       return `<div class="idea ${isCur ? "current" : ""} ${closed ? "closed" : ""}">
-        ${id === block.plan ? `<div class="label">${T("Original plan")}</div>` : ""}
+        ${id === block.plan ? `<div class="label">${T("Original plan")}</div>` : bks[id] ? `<div class="label bk">${esc(TF.backupFrom(shortDay(bks[id].src.d.date)))}</div>` : ""}
         <h3 style="margin-top:4px">${esc(x.title)}</h3>
         <div class="csub">${esc(x.sub)}</div>
         <div class="tags"><span class="tag ${x.effort}">${T(x.effort === "easy" ? "Easy" : x.effort === "moderate" ? "Some walking" : "Full day")}</span>${x.tags.map(t => `<span class="tag">${esc(tagT(t))}</span>`).join("")}${also.length ? `<span class="tag">${esc(TF.alsoOn(also.join(", ")))}</span>` : ""}${closed ? `<span class="tag warn">${T("⚠️ Closed this day")}</span>` : ""}</div>
@@ -639,7 +678,9 @@
     if (d.undo) { S.choices[d.undo] = { state: "follow", pick: findBlock(d.undo).block.plan }; save(); render(); return; }
     if (d.pick) {
       const [bid, iid] = d.pick.split("|"); const b = findBlock(bid).block;
-      S.choices[bid] = { state: iid === b.plan ? "follow" : "swap", pick: iid }; save(); closeSheet(); render(); toast(T("Plan updated")); return;
+      S.choices[bid] = { state: iid === b.plan ? "follow" : "swap", pick: iid }; save(); closeSheet(); render();
+      const sv = iid !== b.plan && backupPlan().bySource[bid];
+      toast(sv ? (sv.target ? TF.movedToast(IDEAS[sv.form].title, shortDay(sv.target.d.date)) : TF.noFit(b.slot === "daytrip")) : T("Plan updated")); return;
     }
     if (d.docDel) { const x = DOCS.find(z => z.id === d.docDel); if (x && confirm(TF.removeDoc(x.title))) docsTx("readwrite", s => s.delete(d.docDel)).then(loadDocs).then(() => { closeSheet(); render(); toast(T("Removed")); }); return; }
     if (d.docRen) { const x = DOCS.find(z => z.id === d.docRen); const v = x && prompt(T("Name this document"), x.title); if (v && v.trim()) docsTx("readonly", s => s.get(d.docRen)).then(full => docsTx("readwrite", s => s.put({ ...full, title: v.trim() }))).then(loadDocs).then(render); return; }
