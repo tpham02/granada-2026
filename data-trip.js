@@ -167,6 +167,7 @@ const DAYS = [
     blocks: [
       { id: "d3-am", time: "09:30", end: "14:30", kind: "flex", slot: "gr-morning", plan: "am-cathedral" },
       { id: "d3-pm", time: "16:00", kind: "flex", slot: "gr-afternoon", plan: "pm-rest" },
+      { id: "d3-meet", time: "17:30", end: "18:30", kind: "work", title: "Thảo has a meeting (1 hour)", steps: [{ t: "11:30 AM – 12:30 PM Boston" }] },
       { id: "d3-eve", time: "20:00", kind: "flex", slot: "gr-evening", plan: "eve-realejo", planNote: "Dinner near Campo del Príncipe" }
     ]
   },

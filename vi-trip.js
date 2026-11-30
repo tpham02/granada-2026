@@ -126,6 +126,7 @@ const VI_BLOCKS = {
   "d6-alh": { title: "Vào Alhambra — pháo đài Alcazaba & vườn", steps: ["Taxi đến lối vào chính của Alhambra (Pabellón de Acceso)", "Các tháp Alcazaba & Cung điện Carlos V"] },
   "d6-nasrid": { title: "Cung điện Nasrid — vào lúc 10:30", steps: ["Mexuar, Cung điện Comares, Sân Sư tử"] },
   "d6-gen": { title: "Vườn Partal & Generalife", steps: ["Vườn Partal, rồi đi bộ sang Generalife"] },
+  "d3-meet": { title: "Thảo có cuộc họp (1 tiếng)", steps: ["11:30 sáng – 12:30 trưa giờ Boston"] },
   "d6-meet": { title: "Thảo có cuộc họp", steps: ["10:00 sáng giờ Boston"] },
   "d7-meet": { title: "Thảo có cuộc họp", steps: ["3:00 chiều giờ Boston"] },
   "d8-out": { title: "Trả phòng Airbnb", steps: ["Để lại chìa khóa theo hướng dẫn"] },
