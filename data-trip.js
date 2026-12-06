@@ -205,7 +205,8 @@ const DAYS = [
       { id: "d6-gen", time: "11:30", end: "12:30", kind: "ticket", title: "Partal & Generalife gardens", steps: [{ t: "Partal gardens, then walk to the Generalife", p: "generalife" }] },
       { id: "d6-lunch", time: "14:00", kind: "flex", slot: "gr-lunch", plan: "lunch-parador" },
       { id: "d6-meet", time: "16:00", kind: "work", title: "Thảo has a meeting", steps: [{ t: "10:00 AM Boston" }] },
-      { id: "d6-eve", time: "20:00", kind: "flex", slot: "gr-evening", plan: "eve-home", planNote: "Dinner" }
+      { id: "d6-meet2", time: "20:00", end: "21:00", kind: "work", title: "Thảo has a meeting (1 hour)", steps: [{ t: "2:00 – 3:00 PM Boston" }] },
+      { id: "d6-eve", time: "21:00", kind: "flex", slot: "gr-evening", plan: "eve-home", planNote: "Dinner after Thảo's meeting" }
     ]
   },
   {

@@ -130,6 +130,7 @@ const VI_BLOCKS = {
   "d6-gen": { title: "Vườn Partal & Generalife", steps: ["Vườn Partal, rồi đi bộ sang Generalife"] },
   "d3-meet": { title: "Thảo có cuộc họp (1 tiếng)", steps: ["11:30 sáng – 12:30 trưa giờ Boston"] },
   "d6-meet": { title: "Thảo có cuộc họp", steps: ["10:00 sáng giờ Boston"] },
+  "d6-meet2": { title: "Thảo có cuộc họp (1 tiếng)", steps: ["2:00 – 3:00 chiều giờ Boston"] },
   "d7-meet": { title: "Thảo có cuộc họp", steps: ["3:00 chiều giờ Boston"] },
   "d8-out": { title: "Trả phòng Airbnb", steps: ["Để lại chìa khóa theo hướng dẫn"] },
   "d8-car": { title: "Trả xe", steps: ["Trả xe thuê ở Madrid"] },
