@@ -35,6 +35,8 @@ const IDEAS = {
     steps: [{ t: "Train to Guadix (about 1 hour) — check times" }, { t: "Cathedral and old centre", p: "guadix" }, { t: "Walk up to the cave quarter & interpretation centre", p: "guadix" }, { t: "Tapas lunch at La Bodeguilla or Bodegas Calatrava, then train back", p: "guadix" }] },
   "trip-alhambra-free": { slot: "daytrip", title: "Stay in Granada: Alhambra south gate & Carmen de los Mártires", sub: "Free, no driving. On Sundays and holidays the Carmen is open 10:00–18:00.", effort: "moderate", tags: ["no car", "taxi / C30 minibus", "free"],
     steps: [{ t: "Taxi (or the red C30 minibus from Plaza Isabel la Católica) up to the Alhambra" }, { t: "Free areas: Gate of Justice, Wine Gate, Plaza de los Aljibes", p: "puerta-justicia" }, { t: "Palace of Charles V & Alhambra Museum — rest on the benches in the round courtyard", p: "puerta-justicia" }, { t: "Coffee or lunch at the Parador on Calle Real", p: "alhambra" }, { t: "Taxi or C30 down to Carmen de los Mártires: pond, peacocks, views", p: "carmen-martires" }, { t: "Taxi home (5 min)" }] },
+  "trip-holiday": { slot: "daytrip", title: "Holiday Sunday in Granada: Christmas market & Royal Chapel", sub: "No driving: taxis, short walks, benches. Today is Sunday + Constitution Day, so many shops are closed and hours change. Check Google Maps before each stop.", effort: "easy", tags: ["no car", "taxi", "holiday hours"],
+    steps: [{ t: "Slow breakfast at home. Before leaving, check \"open now\" in Google Maps" }, { t: "About 11:00: taxi to Plaza Bib-Rambla. Christmas market stalls (nativity figures, sweets), usually open 11:00–14:00; benches by the fountain", p: "bib-rambla" }, { t: "Royal Chapel, 2 min walk. Sundays & holidays usually about 11:30–18:30, but it can change without notice", p: "capilla-real" }, { t: "Lunch by 13:30, holiday crowds: free tapas at Bodegas Castañeda (short taxi or 8 min walk)", p: "plaza-nueva" }, { t: "If Ba is tired: the tourist train from Plaza Isabel la Católica, sitting down the whole way (check it runs today)" }, { t: "Taxi home and rest" }, { t: "Optional after 17:30: taxi back for the Christmas lights on Calle Reyes Católicos and churros at Gran Café Bib-Rambla (market reopens about 17:00)", p: "bib-rambla" }] },
   "trip-stay": { slot: "daytrip", title: "Stay in Granada — slow Sunday", sub: "Rest after the long drive; short walks near home", effort: "easy", tags: ["near home"],
     steps: [{ t: "Late breakfast at home" }, { t: "Walk the riverside gardens", p: "jardines-salon" }, { t: "Long lunch at Los Altramuces, Campo del Príncipe", p: "campo-principe" }, { t: "Rest in the afternoon" }] },
 
@@ -156,7 +158,7 @@ const DAYS = [
     date: "2026-12-06", city: "Granada", title: "Day trip day", vi: "Ngày đi chơi xa",
     notes: ["Sunday + Spain's Constitution Day (public holiday): some shops are closed, restaurants are busy — eat lunch by 14:00."],
     blocks: [
-      { id: "d2-trip", time: "10:00", end: "17:00", kind: "flex", slot: "daytrip", plan: "trip-coast" },
+      { id: "d2-trip", time: "10:00", end: "17:00", kind: "flex", slot: "daytrip", plan: "trip-coast", backup: "trip-holiday" },
       { id: "d2-eve", time: "20:00", kind: "flex", slot: "gr-evening", plan: "eve-realejo" }
     ]
   },
