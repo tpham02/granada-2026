@@ -163,11 +163,11 @@ const DAYS = [
     ]
   },
   {
-    date: "2026-12-07", city: "Granada", title: "Cathedral quarter", vi: "Khu Nhà thờ chính tòa",
+    date: "2026-12-07", city: "Granada", title: "Golden churches & the market", vi: "Nhà thờ dát vàng & chợ San Agustín",
     work: true,
-    notes: ["Royal Chapel closes for lunch around 13:30, so go there first."],
+    notes: ["You saw the Cathedral quarter on Sunday, so today is new places. The basilica usually opens about 10:00 (check: 958 275 700). The Mercado de San Agustín is open today; it was closed on Sunday."],
     blocks: [
-      { id: "d3-am", time: "09:30", end: "14:30", kind: "flex", slot: "gr-morning", plan: "am-cathedral" },
+      { id: "d3-am", time: "10:00", end: "14:30", kind: "flex", slot: "gr-morning", plan: "am-baroque" },
       { id: "d3-pm", time: "16:00", kind: "flex", slot: "gr-afternoon", plan: "pm-rest" },
       { id: "d3-meet", time: "17:30", end: "18:30", kind: "work", title: "Thảo has a meeting (1 hour)", steps: [{ t: "11:30 AM – 12:30 PM Boston" }] },
       { id: "d3-eve", time: "20:00", kind: "flex", slot: "gr-evening", plan: "eve-realejo", planNote: "Dinner near Campo del Príncipe" }

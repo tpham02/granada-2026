@@ -168,7 +168,7 @@
   // A flexible block's current activity + status
   function resolve(block) {
     const c = S.choices[block.id];
-    const pick = c && c.pick && IDEAS[c.pick] ? c.pick : block.plan;
+    const pick = c && c.state === "swap" && c.pick && IDEAS[c.pick] ? c.pick : block.plan;
     return { id: pick, idea: IDEAS[pick], state: c ? c.state : null, original: IDEAS[block.plan] };
   }
   // Skipped plans are offered as a backup on the best other day (same time of day, open, light walking)
