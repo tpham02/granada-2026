@@ -41,6 +41,7 @@ const VI_PLACES = {
     eat: [{ note: "Chỗ kinh điển ăn churros và uống sô-cô-la nóng, ngay trên quảng trường.", order: "churros con chocolate" },
       { note: "Quán rượu truyền thống cách vài phút.", order: "croquetas, tortilla, berenjenas con miel (cà tím chiên rưới mật)" }],
     buy: ["Gian hàng chợ Giáng sinh: đồ trang trí, bánh kẹo, tượng hang đá"] },
+  "jardin-nazari": { visit: "Khu vườn Hồi giáo nhỏ cạnh tòa thị chính, cách đường A-44 vài phút trên đường ra biển. Khoảng 30 phút. Chủ nhật thường chỉ mở 11:00–13:00; đóng cửa thứ Hai–thứ Ba và khi trời mưa. Gọi kiểm tra trước: 958 65 80 11. Có dốc ngắn và vài bậc thang." },
   "corral-carbon": { visit: "Miễn phí, 10–15 phút. Cách Bib-Rambla khoảng 5 phút đi bộ. Ngước nhìn cổng hình móng ngựa với trần tổ ong (muqarnas)." },
   "jardines-salon": { visit: "Vườn ven sông bằng phẳng có ghế đá, cách Airbnb 5–10 phút đi bộ. Rất hợp để đi dạo chậm cùng Ba Mẹ.",
     eat: [{ note: "Ki-ốt cà phê lâu đời có bàn ngoài trời trong vườn.", order: "café con leche, một ly nước kèm tapas" }] },

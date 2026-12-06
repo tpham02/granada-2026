@@ -589,6 +589,19 @@ const PLACES = {
     try: ["plato-alpujarreno", "jamon-trevelez", "migas", "vino-costa"],
     buy: ["Jarapas — colourful hand-woven rugs and blankets (Pampaneira has weaving workshops)", "Chocolate from Abuela Ili (chocolate shop in Pampaneira)", "Local honey and mountain herbs", "Jamón de Trevélez (but see the customs note before packing meat)"]
   },
+  "jardin-nazari": {
+    city: "daytrip",
+    es: "Jardín Nazarí de Vélez de Benaudalla",
+    en: "Nasrid Garden of Vélez de Benaudalla",
+    vi: "Vườn Nasrid ở Vélez de Benaudalla",
+    q: "Jardín Nazarí, Plaza de la Constitución 1, 18670 Vélez de Benaudalla",
+    visit: "A small Moorish garden next to the town hall, a few minutes off the A-44 on the way to the coast. About 30 minutes. Sundays usually 11:00–13:00 only; closed Mon–Tue and when it rains. Check first: 958 65 80 11. Short slopes and a few steps.",
+    history: "Vélez de Benaudalla nằm trên con đường xưa nối Granada với biển. Khu vườn này được làm theo kiểu vườn Hồi giáo thời vương triều Nasrid (thế kỷ 13–15), cùng thời với cung điện Alhambra: nước suối được dẫn qua những rãnh đá nhỏ, chảy róc rách giữa các bồn cây, hồ nước và hàng cây ăn trái.\n\nVới người Hồi giáo Andalus, khu vườn là hình ảnh của thiên đường, nên nước luôn ở trung tâm. Vườn nhỏ và yên tĩnh, giống một “Generalife thu nhỏ” — dễ đi cho người lớn tuổi và là chỗ nghỉ chân đẹp trên đường ra biển.",
+    eat: [],
+    try: [],
+    buy: []
+  },
+
   "guadix": {
     city: "daytrip",
     es: "Guadix",
