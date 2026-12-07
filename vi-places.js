@@ -44,6 +44,7 @@ const VI_PLACES = {
   "corral-carbon": { visit: "Miễn phí, 10–15 phút. Cách Bib-Rambla khoảng 5 phút đi bộ. Ngước nhìn cổng hình móng ngựa với trần tổ ong (muqarnas)." },
   "jardines-salon": { visit: "Vườn ven sông bằng phẳng có ghế đá, cách Airbnb 5–10 phút đi bộ. Rất hợp để đi dạo chậm cùng Ba Mẹ.",
     eat: [{ note: "Ki-ốt cà phê lâu đời có bàn ngoài trời trong vườn.", order: "café con leche, một ly nước kèm tapas" }] },
+  "santo-domingo": { visit: "Nhà thờ lớn của khu Realejo, cách Cuarto Real 3 phút đi bộ. Chủ yếu mở cửa quanh giờ lễ, nên hãy vào nhẹ nhàng ngay trước hoặc sau thánh lễ, và đứng phía sau nếu đang có lễ. Miễn phí. Điện thoại 958 227 331." },
   "cuarto-real": { visit: "Gian cung điện Nasrid nhỏ có vườn ở khu Realejo, gần Airbnb. Thường miễn phí; giờ mở cửa hạn chế — kiểm tra trước khi đi.",
     eat: [{ note: "Quán rượu vang ấm cúng ở Realejo, đi bộ vài phút. Nhiều loại vang ngon và tapas nguội.", order: "một ly vang Granada, giăm bông, cá cơm (anchoas), salad cà chua" }] },
   "campo-principe": { visit: "Quảng trường lớn, nhộn nhịp ở khu Realejo với nhiều quán tapas và bàn ngoài trời. Gần Airbnb — lý tưởng cho bữa tối nhẹ nhàng. Đi một vòng rồi chọn quán đông khách.",

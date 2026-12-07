@@ -47,6 +47,8 @@ const IDEAS = {
     steps: [{ t: "Real Monasterio de San Jerónimo — cloisters & church", p: "san-jeronimo" }, { t: "Coffee at Mercado de San Agustín", p: "mercado-san-agustin" }, { t: "Royal Chapel (before 13:30)", p: "capilla-real" }, { t: "Lunch at Los Manueles, near Bib-Rambla", p: "bib-rambla" }] },
   "am-salon": { slot: "gr-morning", title: "Riverside gardens & Cuarto Real", sub: "Easy, flat, 5–10 min from the Airbnb", effort: "easy", tags: ["near home"],
     steps: [{ t: "Jardines del Salón & Paseo de la Bomba — benches by the river", p: "jardines-salon" }, { t: "Cuarto Real de Santo Domingo (check opening hours)", p: "cuarto-real" }, { t: "Coffee at Los Altramuces on Campo del Príncipe", p: "campo-principe" }] },
+  "am-realejo": { slot: "gr-morning", title: "Realejo: Cuarto Real, Santo Domingo church & the Genil river", sub: "Flat, close to home, everything within a few minutes' walk. Holiday today: hours change, so call ahead or check Google Maps.", effort: "easy", tags: ["near home", "flat", "holiday hours"],
+    steps: [{ t: "~10:00 Walk or short taxi to the Cuarto Real de Santo Domingo, Plaza de los Campos 6: 13th-century Nasrid palace hall and garden, about 30 min. Usually 10:00–14:00, about €2; holiday hours unclear, so call 958 849 111", p: "cuarto-real" }, { t: "~10:45 3 min walk to the Iglesia de Santo Domingo, Plaza de Santo Domingo. Look at the porch with Isabel & Fernando's emblems. It opens mainly around mass times (busy today, the Immaculate Conception): step in quietly between masses. Phone 958 227 331", p: "santo-domingo" }, { t: "~11:30 Walk 5–10 min down to the river Genil: flat promenade along the walled river channel, Paseo del Salón and Paseo de la Bomba, benches under the trees", p: "jardines-salon" }, { t: "~12:30 Coffee or a drink at Los Altramuces on Campo del Príncipe, then lunch nearby", p: "campo-principe" }] },
   "am-darro": { slot: "gr-morning", title: "Plaza Nueva, Darro river walk & Arab baths", sub: "Flat river walk under the Alhambra", effort: "easy", tags: ["walk 15 min", "taxi back"],
     steps: [{ t: "Walk or short taxi to Plaza Nueva (about 15 min)", p: "plaza-nueva" }, { t: "Stroll the flat Carrera del Darro along the river", p: "carrera-darro" }, { t: "El Bañuelo — 11th-century Arab baths (15 min inside)", p: "banuelo" }, { t: "Coffee at Paseo de los Tristes with the Alhambra above", p: "paseo-tristes" }, { t: "About 12:30: taxi back" }] },
   "am-albaicin": { slot: "gr-morning", title: "Albaicín: San Nicolás viewpoint & Plaza Larga", sub: "Taxi up, gentle walk, taxi down, lunch by the river", effort: "moderate", tags: ["taxi"],
@@ -174,11 +176,11 @@ const DAYS = [
     ]
   },
   {
-    date: "2026-12-08", city: "Granada", title: "Gardens near home", vi: "Vườn gần nhà",
+    date: "2026-12-08", city: "Granada", title: "Realejo & the river", vi: "Khu Realejo & bờ sông",
     work: true,
     notes: ["Public holiday in Spain (Immaculate Conception): monuments may have holiday hours, and many shops are closed."],
     blocks: [
-      { id: "d4-am", time: "10:00", end: "12:30", kind: "flex", slot: "gr-morning", plan: "am-salon" },
+      { id: "d4-am", time: "10:00", end: "12:30", kind: "flex", slot: "gr-morning", plan: "am-realejo", backup: "am-salon" },
       { id: "d4-lunch", time: "14:00", kind: "flex", slot: "gr-lunch", plan: "lunch-realejo" },
       { id: "d4-work", time: "15:00", kind: "work", title: "Thảo works", steps: [{ t: "Ba Mẹ rest or stroll nearby" }] },
       { id: "d4-eve", time: "20:00", kind: "flex", slot: "gr-evening", plan: "eve-home" }

@@ -232,6 +232,19 @@ const PLACES = {
     try: ["cafe-con-leche"],
     buy: []
   },
+  "santo-domingo": {
+    city: "granada",
+    es: "Iglesia de Santo Domingo",
+    en: "Church of Santo Domingo (Realejo)",
+    vi: "Nhà thờ Santo Domingo",
+    q: "Iglesia de Santo Domingo, Plaza de Santo Domingo, Granada",
+    visit: "The big church of the Realejo, 3 minutes' walk from the Cuarto Real. It opens mainly around mass times, so step in quietly just before or after a mass and stay at the back during a service. Free. Phone 958 227 331.",
+    history: "Sau khi chiếm được Granada năm 1492, hai vị Quân vương Công giáo Isabel và Fernando lập tại đây một tu viện dòng Đa Minh, trong khu Realejo — nơi xưa kia là khu phố của người Do Thái. Nhà thờ được xây trong thế kỷ 16, pha trộn phong cách Gothic và Phục hưng.\n\nHãy nhìn mặt tiền: ba vòm cổng lớn có khắc biểu tượng “ách và bó tên” cùng chữ cái đầu tên của Isabel và Fernando. Bên trong có nhà nguyện Đức Mẹ Mân Côi (Virgen del Rosario) với gian thờ kiểu Baroque thế kỷ 18 trang trí rất lộng lẫy. Người Granada gọi đây là “nhà thờ chính tòa của khu Realejo”.",
+    eat: [],
+    try: [],
+    buy: []
+  },
+
   "cuarto-real": {
     city: "granada",
     es: "Cuarto Real de Santo Domingo",
