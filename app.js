@@ -55,7 +55,7 @@
     "Removed": "Đã xóa", "Name this document": "Đặt tên cho giấy tờ này", "Clear all your plan choices?": "Xóa mọi lựa chọn kế hoạch?", "Choices cleared": "Đã xóa lựa chọn",
     "✓ Saved on this phone": "✓ Đã lưu trên điện thoại này", "Only PDFs and photos can be added": "Chỉ thêm được PDF và ảnh", "No documents yet.": "Chưa có giấy tờ nào.",
     "tap to open": "bấm để mở", "My documents": "Giấy tờ của tôi", "Add or remove documents in the Info tab.": "Thêm hoặc xóa giấy tờ ở mục Thông tin.",
-    "Opening…": "Đang mở…", "Couldn't open this PDF.": "Không mở được tệp PDF này.", "Speech isn't available on this device": "Thiết bị này không đọc được", "Do it here": "Làm ngày này", "🏠 Backup plan — local, no driving": "🏠 Kế hoạch dự phòng — ở gần, không lái xe", "Use this plan": "Chọn kế hoạch này"
+    "Opening…": "Đang mở…", "Couldn't open this PDF.": "Không mở được tệp PDF này.", "Speech isn't available on this device": "Thiết bị này không đọc được", "Do it here": "Làm ngày này", "🏠 Backup plan — local, no driving": "🏠 Kế hoạch dự phòng — ở gần, không lái xe", "🏠 Backup plan": "🏠 Kế hoạch dự phòng", "Use this plan": "Chọn kế hoạch này"
   };
   const T = s => (LANG === "vi" && UI_VI[s] != null ? UI_VI[s] : s);
   const LOC = () => (LANG === "vi" ? "vi-VN" : "en-US");
@@ -381,7 +381,7 @@
         footer = `<div class="actions"><button class="btn green" data-follow="${b.id}">${T("✓ Follow plan")}</button><button class="btn soft" data-other="${b.id}">${TF.otherIdeas(nAlt)}</button></div>`;
       }
       footer += bkHtml;
-      if (b.backup && IDEAS[b.backup] && r.id !== b.backup) footer += `<div class="backup"><div class="bk-h">${T("🏠 Backup plan — local, no driving")}</div><div class="bk-t">${esc(IDEAS[b.backup].title)}</div><div class="csub" style="margin-bottom:8px">${esc(IDEAS[b.backup].sub)}</div><button class="btn soft small" data-pick="${b.id}|${b.backup}">${T("Use this plan")}</button></div>`;
+      if (b.backup && IDEAS[b.backup] && r.id !== b.backup) footer += `<div class="backup"><div class="bk-h">${T("🏠 Backup plan")}</div><div class="bk-t">${esc(IDEAS[b.backup].title)}</div><div class="csub" style="margin-bottom:8px">${esc(IDEAS[b.backup].sub)}</div><button class="btn soft small" data-pick="${b.id}|${b.backup}">${T("Use this plan")}</button></div>`;
     } else if (b.kind === "ticket") {
       footer = `<div class="lock">${T("🔒 Booked with a ticket — keep this time")}</div>` + (b.link ? `<div class="actions"><a class="btn ghost small" href="${esc(b.link)}" target="_blank" rel="noopener">${T("Open booking ↗")}</a></div>` : "");
     } else if (b.home) {
@@ -435,7 +435,7 @@
       const isCur = id === r.id;
       const closed = isClosed(x);
       return `<div class="idea ${isCur ? "current" : ""} ${closed ? "closed" : ""}">
-        ${id === block.plan ? `<div class="label">${T("Original plan")}</div>` : bks[id] ? `<div class="label bk">${esc(TF.backupFrom(shortDay(bks[id].src.d.date)))}</div>` : id === block.backup ? `<div class="label bk">${T("🏠 Backup plan — local, no driving")}</div>` : ""}
+        ${id === block.plan ? `<div class="label">${T("Original plan")}</div>` : bks[id] ? `<div class="label bk">${esc(TF.backupFrom(shortDay(bks[id].src.d.date)))}</div>` : id === block.backup ? `<div class="label bk">${T("🏠 Backup plan")}</div>` : ""}
         <h3 style="margin-top:4px">${esc(x.title)}</h3>
         <div class="csub">${esc(x.sub)}</div>
         <div class="tags"><span class="tag ${x.effort}">${T(x.effort === "easy" ? "Easy" : x.effort === "moderate" ? "Some walking" : "Full day")}</span>${x.tags.map(t => `<span class="tag">${esc(tagT(t))}</span>`).join("")}${also.length ? `<span class="tag">${esc(TF.alsoOn(also.join(", ")))}</span>` : ""}${closed ? `<span class="tag warn">${T("⚠️ Closed this day")}</span>` : ""}</div>

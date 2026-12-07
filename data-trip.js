@@ -155,19 +155,19 @@ const DAYS = [
     ]
   },
   {
-    date: "2026-12-06", city: "Granada", title: "Day trip day", vi: "Ngày đi chơi xa",
-    notes: ["Sunday + Spain's Constitution Day (public holiday): some shops are closed, restaurants are busy — eat lunch by 14:00."],
+    date: "2026-12-06", city: "Granada → Salobreña", title: "Beach day in Salobreña", vi: "Một ngày ở biển Salobreña",
+    notes: ["✓ Done: you spent the day at the beach in Salobreña.", "Sunday + Spain's Constitution Day (public holiday): some shops are closed, restaurants are busy — eat lunch by 14:00."],
     blocks: [
-      { id: "d2-trip", time: "10:00", end: "17:00", kind: "flex", slot: "daytrip", plan: "trip-coast", backup: "trip-holiday" },
+      { id: "d2-trip", time: "10:00", end: "17:00", kind: "flex", slot: "daytrip", plan: "trip-coast" },
       { id: "d2-eve", time: "20:00", kind: "flex", slot: "gr-evening", plan: "eve-realejo" }
     ]
   },
   {
-    date: "2026-12-07", city: "Granada", title: "Golden churches & the market", vi: "Nhà thờ dát vàng & chợ San Agustín",
+    date: "2026-12-07", city: "Granada", title: "Cathedral quarter", vi: "Khu Nhà thờ chính tòa",
     work: true,
-    notes: ["You saw the Cathedral quarter on Sunday, so today is new places. The basilica usually opens about 10:00 (check: 958 275 700). The Mercado de San Agustín is open today; it was closed on Sunday."],
+    notes: ["You went to the beach on Sunday, so the Cathedral quarter is back on today. Go to the Royal Chapel first, and check opening hours in Google Maps. The Mercado de San Agustín is open today (it was closed on Sunday)."],
     blocks: [
-      { id: "d3-am", time: "10:00", end: "14:30", kind: "flex", slot: "gr-morning", plan: "am-baroque" },
+      { id: "d3-am", time: "10:00", end: "14:30", kind: "flex", slot: "gr-morning", plan: "am-cathedral", backup: "am-baroque" },
       { id: "d3-pm", time: "16:00", kind: "flex", slot: "gr-afternoon", plan: "pm-rest" },
       { id: "d3-meet", time: "17:30", end: "18:30", kind: "work", title: "Thảo has a meeting (1 hour)", steps: [{ t: "11:30 AM – 12:30 PM Boston" }] },
       { id: "d3-eve", time: "20:00", kind: "flex", slot: "gr-evening", plan: "eve-realejo", planNote: "Dinner near Campo del Príncipe" }

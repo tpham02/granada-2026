@@ -109,8 +109,8 @@ const VI_IDEAS = {
 // Các ngày: ghi chú, việc cần làm, và các mục cố định (tiêu đề + các bước)
 const VI_DAYS = {
   "2026-12-05": { city: "Madrid → Granada", notes: ["Ngày dài: khoảng 4 giờ 30 phút lái xe cộng thời gian dừng nghỉ. Nếu được thì thay phiên nhau lái."] },
-  "2026-12-06": { notes: ["Chủ nhật + ngày Hiến pháp Tây Ban Nha (ngày lễ): một số cửa hàng đóng cửa, nhà hàng đông — nên ăn trưa trước 14:00."] },
-  "2026-12-07": { notes: ["Chủ nhật đã xem khu Nhà thờ chính tòa rồi, nên hôm nay đi những nơi mới. Vương cung thánh đường thường mở khoảng 10:00 (gọi kiểm tra: 958 275 700). Chợ San Agustín hôm nay mở cửa; Chủ nhật thì đóng."] },
+  "2026-12-06": { city: "Granada → Salobreña", notes: ["✓ Đã đi: cả nhà đã có một ngày ở biển Salobreña.", "Chủ nhật + ngày Hiến pháp Tây Ban Nha (ngày lễ): một số cửa hàng đóng cửa, nhà hàng đông — nên ăn trưa trước 14:00."] },
+  "2026-12-07": { notes: ["Chủ nhật cả nhà đã đi biển, nên hôm nay quay lại kế hoạch khu Nhà thờ chính tòa. Vào Nhà nguyện Hoàng gia trước, và xem giờ mở cửa trên Google Maps. Chợ San Agustín hôm nay mở cửa (Chủ nhật thì đóng)."] },
   "2026-12-08": { notes: ["Ngày lễ ở Tây Ban Nha (lễ Đức Mẹ Vô nhiễm): các di tích có thể đổi giờ mở cửa, nhiều cửa hàng đóng cửa."] },
   "2026-12-09": { todo: ["Dời cuộc họp thứ Tư sang giờ khác"] },
   "2026-12-10": { notes: ["Mang theo hộ chiếu — vé Alhambra được kiểm tra với giấy tờ tùy thân.", "Có mặt ở lối vào Cung điện Nasrid trước 10:15."] },
