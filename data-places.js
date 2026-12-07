@@ -238,8 +238,21 @@ const PLACES = {
     en: "Church of Santo Domingo (Realejo)",
     vi: "Nhà thờ Santo Domingo",
     q: "Iglesia de Santo Domingo, Plaza de Santo Domingo, Granada",
-    visit: "The big church of the Realejo, 3 minutes' walk from the Cuarto Real. It opens mainly around mass times, so step in quietly just before or after a mass and stay at the back during a service. Free. Phone 958 227 331.",
+    visit: "The big church of the Realejo, 3 minutes' walk from the Cuarto Real. It opens only around mass times (weekdays about 9:00 and 20:00; Sundays & holidays usually 10:00, 12:00, 13:00, 20:00), so step in quietly just before or after a mass and stay at the back during a service. Free. Phone 958 227 331.",
     history: "Sau khi chiếm được Granada năm 1492, hai vị Quân vương Công giáo Isabel và Fernando lập tại đây một tu viện dòng Đa Minh, trong khu Realejo — nơi xưa kia là khu phố của người Do Thái. Nhà thờ được xây trong thế kỷ 16, pha trộn phong cách Gothic và Phục hưng.\n\nHãy nhìn mặt tiền: ba vòm cổng lớn có khắc biểu tượng “ách và bó tên” cùng chữ cái đầu tên của Isabel và Fernando. Bên trong có nhà nguyện Đức Mẹ Mân Côi (Virgen del Rosario) với gian thờ kiểu Baroque thế kỷ 18 trang trí rất lộng lẫy. Người Granada gọi đây là “nhà thờ chính tòa của khu Realejo”.",
+    eat: [],
+    try: [],
+    buy: []
+  },
+
+  "casa-tiros": {
+    city: "granada",
+    es: "Casa de los Tiros",
+    en: "House of the Shots (Granada history museum)",
+    vi: "Bảo tàng Casa de los Tiros",
+    q: "Museo Casa de los Tiros, Calle Pavaneras 19, Granada",
+    visit: "Small museum of Granada's history in a 16th-century palace, 5 minutes' walk from Campo del Príncipe. About 30 minutes. Sundays & holidays usually 11:00–14:00; closed Mondays. Small fee or free for EU citizens. Phone 958 221 072.",
+    history: "Dinh thự được xây đầu thế kỷ 16 cho dòng họ Granada Venegas, hậu duệ của một hoàng tử Hồi giáo thời Nasrid đã cải đạo và theo phe hai vị Quân vương Công giáo. Mặt tiền trông như một pháo đài nhỏ: trên đỉnh tường có những nòng súng hỏa mai bằng đá chĩa ra ngoài — vì vậy mới có tên “Casa de los Tiros” (Ngôi nhà của những phát súng). Hãy để ý năm bức tượng chiến binh bằng đá trên mặt tiền.\n\nBên trong là bảo tàng về lịch sử Granada thế kỷ 19–20: ảnh cũ, sách báo, đồ dùng của các nhà văn, và căn phòng “Cuadra Dorada” với trần gỗ chạm khắc dát vàng rất đẹp.",
     eat: [],
     try: [],
     buy: []
