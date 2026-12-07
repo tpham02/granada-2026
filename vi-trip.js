@@ -62,7 +62,7 @@ const VI_IDEAS = {
     steps: ["Taxi đến tu viện Monasterio de la Cartuja (mở cửa 10:00)", "Hành lang, nhà thờ và phòng thánh trắng–vàng (khoảng 1 giờ)", "Taxi về; ăn trưa ở chợ San Agustín"] },
   "am-train": { title: "Đi tàu du lịch: ngồi ngắm Granada", sub: "Tàu lên xuống tự do, chạy qua Alhambra, Albaicín và thành phố. Gần như không phải đi bộ. Vé 2 ngày khoảng €14 người lớn / €7 trên 65 tuổi (kiểm tra lại).",
     steps: ["Lên tàu ở trạm Granada City Tour gần nhất (xem bản đồ; trạm Nhà thờ lớn đang tạm ngưng). Mùa đông chạy khoảng 09:30–19:30.", "Đi trọn vòng lên phía Alhambra và qua khu Albaicín", "Tùy chọn: xuống ở Albaicín uống cà phê ở Plaza Larga, rồi lên chuyến sau", "Ăn trưa gần Plaza Nueva ở Bodegas Castañeda"] },
-  "am-lorca": { title: "Nhà mùa hè của Lorca & công viên García Lorca", sub: "Công viên lớn, bằng phẳng, có vườn hồng + tham quan ngắn có hướng dẫn trong nhà nhà thơ. Đóng cửa thứ Hai.",
+  "am-lorca": { title: "Nhà mùa hè của Lorca & công viên García Lorca", sub: "Công viên lớn, bằng phẳng, có vườn hồng + tham quan ngắn có hướng dẫn trong nhà nhà thơ. Ngôi nhà đóng cửa Chủ nhật, thứ Hai và ngày lễ.",
     steps: ["Taxi đến Huerta de San Vicente (xem giờ tham quan có hướng dẫn)", "Tham quan ngôi nhà có hướng dẫn, khoảng 30 phút", "Đi dạo chậm và ngồi ghế đá trong công viên", "Taxi về ăn trưa ở khu Realejo"] },
 
   "lunch-castaneda": { title: "Tapas ở Bodegas Castañeda", sub: "Quán cổ điển ngay cạnh Plaza Nueva", steps: ["Bodegas Castañeda — giăm bông, phô mai, rượu vermut"] },
@@ -112,7 +112,7 @@ const VI_DAYS = {
   "2026-12-06": { city: "Granada → Salobreña", notes: ["✓ Đã đi: cả nhà đã có một ngày ở biển Salobreña.", "Chủ nhật + ngày Hiến pháp Tây Ban Nha (ngày lễ): một số cửa hàng đóng cửa, nhà hàng đông — nên ăn trưa trước 14:00."] },
   "2026-12-07": { notes: ["Chủ nhật cả nhà đã đi biển, nên hôm nay quay lại kế hoạch khu Nhà thờ chính tòa. Vào Nhà nguyện Hoàng gia trước, và xem giờ mở cửa trên Google Maps. Chợ San Agustín hôm nay mở cửa (Chủ nhật thì đóng)."] },
   "2026-12-08": { notes: ["Ngày lễ ở Tây Ban Nha (lễ Đức Mẹ Vô nhiễm): các di tích có thể đổi giờ mở cửa, nhiều cửa hàng đóng cửa."] },
-  "2026-12-09": { todo: ["Dời cuộc họp thứ Tư sang giờ khác"] },
+  "2026-12-09": { notes: ["Nhà Lorca (Huerta de San Vicente) chỉ xem theo nhóm nhỏ có hướng dẫn, mỗi lượt 30 phút. Gọi 958 849 112 để đặt giờ, tốt nhất là 10:00 hoặc 11:00. Giờ mùa đông khoảng 10:00–17:00."], todo: ["Dời cuộc họp thứ Tư sang giờ khác"] },
   "2026-12-10": { notes: ["Mang theo hộ chiếu — vé Alhambra được kiểm tra với giấy tờ tùy thân.", "Có mặt ở lối vào Cung điện Nasrid trước 10:15."] },
   "2026-12-11": { notes: ["Ngày cuối cùng trọn vẹn ở Granada — hôm nay mua bánh pionono và quà lưu niệm."] },
   "2026-12-12": { notes: ["Kiểm tra giờ trả xe thuê và quy định đổ xăng.", "Sáng mai Ba Mẹ bay lúc 7 giờ — xếp đồ tối nay."] },

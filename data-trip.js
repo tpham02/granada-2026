@@ -66,7 +66,7 @@ const IDEAS = {
     steps: [{ t: "Taxi to the Monasterio de la Cartuja (opens 10:00)", p: "cartuja" }, { t: "Cloister, church & the white-and-gold sacristy (about 1 hour)", p: "cartuja" }, { t: "Taxi back; lunch at Mercado de San Agustín", p: "mercado-san-agustin" }] },
   "am-train": { slot: "gr-morning", title: "Tourist train ride: see Granada sitting down", sub: "Hop-on train past the Alhambra, Albaicín and city. Almost no walking. 2-day ticket about €14 adults / €7 over 65 (check).", effort: "easy", tags: ["no car", "no walking", "sit down"],
     steps: [{ t: "Board at the nearest Granada City Tour stop (check the map; the Cathedral stop is out of service). Runs about 09:30–19:30 in winter." }, { t: "Ride the loop up toward the Alhambra and through the Albaicín", p: "mirador-san-nicolas" }, { t: "Optional: hop off at the Albaicín for coffee at Plaza Larga, then hop back on", p: "plaza-larga" }, { t: "Lunch near Plaza Nueva at Bodegas Castañeda", p: "plaza-nueva" }] },
-  "am-lorca": { slot: "gr-morning", title: "Lorca's summer house & García Lorca Park", sub: "Big flat park with rose gardens + a short guided visit to the poet's house. Closed Mondays.", effort: "easy", tags: ["no car", "taxi 10 min", "flat"], closed: ["2026-12-07"],
+  "am-lorca": { slot: "gr-morning", title: "Lorca's summer house & García Lorca Park", sub: "Big flat park with rose gardens + a short guided visit to the poet's house. The house is closed Sundays, Mondays and holidays.", effort: "easy", tags: ["no car", "taxi 10 min", "flat"], closed: ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-13"],
     steps: [{ t: "Taxi to Huerta de San Vicente (check guided-visit times)", p: "huerta-lorca" }, { t: "Guided visit of the house, about 30 minutes", p: "huerta-lorca" }, { t: "Slow walk & benches in the park", p: "huerta-lorca" }, { t: "Taxi back for lunch in the Realejo", p: "campo-principe" }] },
 
   /* Granada lunches */
@@ -185,11 +185,12 @@ const DAYS = [
     ]
   },
   {
-    date: "2026-12-09", city: "Granada", title: "Darro river, Sacromonte & flamenco", vi: "Sông Darro, Sacromonte & Flamenco",
+    date: "2026-12-09", city: "Granada", title: "Lorca's house, Sacromonte & flamenco", vi: "Nhà Lorca, Sacromonte & Flamenco",
     work: true,
+    notes: ["Lorca's house (Huerta de San Vicente) is seen on 30-minute guided visits in small groups. Call 958 849 112 to book a time, ideally 10:00 or 11:00. Winter hours about 10:00–17:00."],
     todo: ["Move Wednesday's meeting to a different time"],
     blocks: [
-      { id: "d5-am", time: "10:00", end: "12:30", kind: "flex", slot: "gr-morning", plan: "am-darro" },
+      { id: "d5-am", time: "10:00", end: "12:30", kind: "flex", slot: "gr-morning", plan: "am-lorca", backup: "am-darro" },
       { id: "d5-lunch", time: "14:00", kind: "flex", slot: "gr-lunch", plan: "lunch-home" },
       { id: "d5-pm", time: "16:00", end: "20:00", kind: "flex", slot: "gr-afternoon", plan: "pm-sacromonte" },
       { id: "d5-flamenco", time: "20:30", kind: "ticket", title: "Flamenco show at Cueva La Faraona", steps: [{ t: "Show starts 20:30 — arrive by 20:15", p: "faraona" }], link: "https://www.cuevalafaraona.com/reservar/?re-product-id=323473" }
