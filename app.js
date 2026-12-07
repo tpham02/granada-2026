@@ -45,7 +45,7 @@
     "Trip info": "Thông tin chuyến đi", "Tickets, bookings, insurance. Saved only on this phone (not on the website) and they open without internet.": "Vé, giấy đặt chỗ, bảo hiểm. Chỉ lưu trên điện thoại này (không có trên trang web) và mở được khi không có mạng.",
     "＋ Add PDF or photo": "＋ Thêm PDF hoặc ảnh", "🔒 My private details": "🔒 Thông tin riêng", "Saved only on this phone, not on the website. Type them once on each phone.": "Chỉ lưu trên điện thoại này, không có trên trang web. Mỗi điện thoại nhập một lần.",
     "address": "— địa chỉ", "Street, number, postcode, Granada": "Đường, số nhà, mã bưu chính, Granada", "✈️ Flight numbers & bookings": "✈️ Số hiệu chuyến bay & mã đặt chỗ",
-    "e.g. flight numbers, car rental booking": "vd. số hiệu chuyến bay, mã thuê xe", "Save": "Lưu", "✈️ Flights": "✈️ Chuyến bay", "Wed 9 Dec, 20:30": "Thứ Tư 9/12, 20:30",
+    "e.g. flight numbers, car rental booking": "vd. số hiệu chuyến bay, mã thuê xe", "Save": "Lưu", "✈️ Flights": "✈️ Chuyến bay", "Wed 9 Dec, 19:15": "Thứ Tư 9/12, 19:15",
     "Booking page ↗": "Trang đặt vé ↗", "💡 Good to know": "💡 Nên biết", "🧳 To bring": "🧳 Cần mang theo", "📷 Photos offline": "📷 Ảnh khi không có mạng",
     "Photos load from Wikimedia. Tap once on Wi-Fi so every photo works without signal.": "Ảnh tải từ Wikimedia. Bấm một lần khi có Wi-Fi để xem được ảnh cả khi mất sóng.",
     "Save all photos for offline": "Lưu tất cả ảnh để xem offline", "⏰ Morning reminder": "⏰ Nhắc nhở buổi sáng",
@@ -638,7 +638,7 @@
         <label class="pf">${T("✈️ Flight numbers & bookings")}<textarea id="pv-notes" rows="3" placeholder="${T("e.g. flight numbers, car rental booking")}">${esc(S.priv.notes || "")}</textarea></label>
         <div class="actions"><button class="btn green small" id="pv-save">${T("Save")}</button>${homeAddr() ? `<button class="btn primary small" data-taxi="home">${T("🚕 Taxi card")}</button><a class="btn ghost small" href="${mapsApple(homeAddr())}">${T("🗺️ Maps")}</a>` : ""}</div></div>
       <div class="info-card"><h3>${T("✈️ Flights")}</h3><ul>${INFO.flights.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
-      <div class="info-card"><h3>💃 Flamenco — Cueva La Faraona</h3><div>${T("Wed 9 Dec, 20:30")}</div><div class="actions"><a class="btn ghost small" href="${esc(INFO.flamenco)}" target="_blank" rel="noopener">${T("Booking page ↗")}</a></div></div>
+      <div class="info-card"><h3>💃 Flamenco — Cueva La Faraona</h3><div>${T("Wed 9 Dec, 19:15")}</div><div class="actions"><a class="btn ghost small" href="${esc(INFO.flamenco)}" target="_blank" rel="noopener">${T("Booking page ↗")}</a></div></div>
       <div class="info-card"><h3>${T("💡 Good to know")}</h3><ul>${INFO.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
       <div class="info-card"><h3>${T("🧳 To bring")}</h3>${INFO.packing.map((p, i) => { const on = !!S.packed[i]; return `<label class="check ${on ? "done" : ""}"><input type="checkbox" data-pack="${i}" ${on ? "checked" : ""}><span>${esc(p)}</span></label>`; }).join("")}</div>
       <div class="info-card"><h3>${T("📷 Photos offline")}</h3><div class="muted" style="font-size:14px">${T("Photos load from Wikimedia. Tap once on Wi-Fi so every photo works without signal.")}</div>

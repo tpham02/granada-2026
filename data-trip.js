@@ -192,8 +192,8 @@ const DAYS = [
     blocks: [
       { id: "d5-am", time: "10:00", end: "12:30", kind: "flex", slot: "gr-morning", plan: "am-lorca", backup: "am-darro" },
       { id: "d5-lunch", time: "14:00", kind: "flex", slot: "gr-lunch", plan: "lunch-home" },
-      { id: "d5-pm", time: "16:00", end: "20:00", kind: "flex", slot: "gr-afternoon", plan: "pm-sacromonte" },
-      { id: "d5-flamenco", time: "20:30", kind: "ticket", title: "Flamenco show at Cueva La Faraona", steps: [{ t: "Show starts 20:30 — arrive by 20:15", p: "faraona" }], link: "https://www.cuevalafaraona.com/reservar/?re-product-id=323473" }
+      { id: "d5-pm", time: "16:00", end: "18:45", kind: "flex", slot: "gr-afternoon", plan: "pm-sacromonte" },
+      { id: "d5-flamenco", time: "19:15", kind: "ticket", title: "Flamenco show at Cueva La Faraona", steps: [{ t: "Show starts 19:15 — arrive by 19:00", p: "faraona" }], link: "https://www.cuevalafaraona.com/reservar/?re-product-id=323473" }
     ]
   },
   {

@@ -124,7 +124,7 @@ const VI_BLOCKS = {
   "d1-dom": { title: "Đưa Dom về khách sạn hội nghị", steps: ["Khách sạn hội nghị của Dom"] },
   "d1-airbnb": { title: "Nhận phòng Airbnb", steps: ["Địa chỉ: bấm thẻ taxi bên dưới (lưu trong Thông tin → Thông tin riêng)"] },
   "d4-work": { title: "Thảo làm việc", steps: ["Ba Mẹ nghỉ ngơi hoặc đi dạo gần nhà"] },
-  "d5-flamenco": { title: "Xem flamenco ở Cueva La Faraona", steps: ["Biểu diễn bắt đầu 20:30 — có mặt trước 20:15"] },
+  "d5-flamenco": { title: "Xem flamenco ở Cueva La Faraona", steps: ["Biểu diễn bắt đầu 19:15 — có mặt trước 19:00"] },
   "d6-alh": { title: "Vào Alhambra — pháo đài Alcazaba & vườn", steps: ["Taxi đến lối vào chính của Alhambra (Pabellón de Acceso)", "Các tháp Alcazaba & Cung điện Carlos V"] },
   "d6-nasrid": { title: "Cung điện Nasrid — vào lúc 10:30", steps: ["Mexuar, Cung điện Comares, Sân Sư tử"] },
   "d6-gen": { title: "Vườn Partal & Generalife", steps: ["Vườn Partal, rồi đi bộ sang Generalife"] },

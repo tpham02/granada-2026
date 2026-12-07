@@ -407,7 +407,7 @@ const PLACES = {
     en: "La Faraona Cave (flamenco)",
     vi: "Hang La Faraona (biểu diễn Flamenco)",
     q: "Cueva La Faraona, Camino del Sacromonte, Granada",
-    visit: "Show at 20:30 (booked). Arrive 15 minutes early. Cave venues are small — front seats fill first. Photos are usually allowed only at the end; ask.",
+    visit: "Show at 19:15 on Wed 9 Dec (booked). Arrive 15 minutes early. Cave venues are small — front seats fill first. Photos are usually allowed only at the end; ask.",
     history: "Flamenco là nghệ thuật ca hát, đàn guitar và múa của vùng Andalucía, hình thành qua nhiều thế kỷ từ sự giao thoa văn hóa của người Gitano, người Hồi giáo, người Do Thái và người Andalucía bản địa. Năm 2010, UNESCO công nhận flamenco là Di sản Văn hóa Phi vật thể của Nhân loại.\n\nỞ Sacromonte, flamenco được biểu diễn ngay trong hang — kiểu “zambra” — với khán giả ngồi sát vách, chỉ cách nghệ sĩ vài bước chân, nghe rõ cả tiếng gót giày và tiếng vỗ tay nhịp (palmas). Tên “La Faraona” (Nữ Pharaoh) gợi lại niềm tin xưa rằng người Gitano đến từ Ai Cập — chữ “gitano” trong tiếng Tây Ban Nha chính là bắt nguồn từ “egiptano” (người Ai Cập).",
     eat: [],
     try: [],

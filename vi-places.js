@@ -82,7 +82,7 @@ const VI_PLACES = {
       { note: "Nhà hàng trong hang có sân nhìn ra Alhambra (có cả biểu diễn flamenco riêng).", order: "bữa tối kiểu Andalusia — hỏi món không có thịt cừu" }],
     buy: ["Giỏ đan tay và đồ lưu niệm nhỏ làm thủ công", "Quạt flamenco (abanicos) và castanets (castañuelas)"] },
   "cave-museum": { visit: "Phải đi lên một lối dốc từ đường chính — mệt với người lớn tuổi; nếu Ba Mẹ mỏi thì bỏ qua. Mùa đông thường đóng cửa khoảng 6 giờ chiều: kiểm tra trước. Khoảng 45 phút." },
-  "faraona": { visit: "Biểu diễn lúc 20:30 (đã đặt). Đến sớm 15 phút. Hang biểu diễn nhỏ — ghế đầu kín chỗ trước. Thường chỉ được chụp ảnh lúc cuối buổi; hãy hỏi." },
+  "faraona": { visit: "Biểu diễn lúc 19:15 thứ Tư 9/12 (đã đặt). Đến sớm 15 phút. Hang biểu diễn nhỏ — ghế đầu kín chỗ trước. Thường chỉ được chụp ảnh lúc cuối buổi; hãy hỏi." },
   "alhambra": { visit: "Mang hộ chiếu — vé ghi tên từng người và có kiểm tra. Giày êm, nước uống, đồ ăn nhẹ. Khu di tích rất rộng: khoảng 3 giờ, đi bộ nhiều (có dốc).",
     eat: [{ note: "Khách sạn trong khuôn viên Alhambra, xưa là tu viện (nơi Isabel & Fernando được chôn cất lúc đầu). Sân hiên cà phê nhìn ra vườn.", order: "café con leche, bánh mì kẹp hoặc bữa trưa nhẹ" }],
     buy: ["Cửa hàng chính thức của Alhambra: sách, gạch men và quà hình quả lựu", "Hộp gỗ khảm taracea — xưởng Laguna Taracea trên phố Calle Real de la Alhambra làm từ năm 1877"] },
