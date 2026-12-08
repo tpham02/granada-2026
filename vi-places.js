@@ -46,6 +46,7 @@ const VI_PLACES = {
     eat: [{ note: "Ki-ốt cà phê lâu đời có bàn ngoài trời trong vườn.", order: "café con leche, một ly nước kèm tapas" }] },
   "santo-domingo": { visit: "Nhà thờ lớn của khu Realejo, cách Cuarto Real 3 phút đi bộ. Chỉ mở cửa quanh giờ lễ (ngày thường khoảng 9:00 và 20:00; Chủ nhật & ngày lễ thường 10:00, 12:00, 13:00, 20:00), nên hãy vào nhẹ nhàng ngay trước hoặc sau thánh lễ, và đứng phía sau nếu đang có lễ. Miễn phí. Điện thoại 958 227 331." },
   "casa-tiros": { visit: "Bảo tàng nhỏ về lịch sử Granada trong một dinh thự thế kỷ 16, cách quảng trường Campo del Príncipe 5 phút đi bộ. Khoảng 30 phút. Chủ nhật & ngày lễ thường mở 11:00–14:00; đóng cửa thứ Hai. Vé rẻ hoặc miễn phí cho công dân EU. Điện thoại 958 221 072." },
+  "centro-lorca": { visit: "Trung tâm văn hóa hiện đại cạnh Nhà thờ chính tòa, lưu giữ kho tư liệu của Lorca, có triển lãm về nhà thơ. Đường bằng, trong nhà, có thang máy. Thứ Tư thường mở khoảng 11:00–14:00 và 17:00–20:00; gọi xem có triển lãm gì: 958 274 062." },
   "cuarto-real": { visit: "Gian cung điện Nasrid nhỏ có vườn ở khu Realejo, gần Airbnb. Thường miễn phí; giờ mở cửa hạn chế — kiểm tra trước khi đi.",
     eat: [{ note: "Quán rượu vang ấm cúng ở Realejo, đi bộ vài phút. Nhiều loại vang ngon và tapas nguội.", order: "một ly vang Granada, giăm bông, cá cơm (anchoas), salad cà chua" }] },
   "campo-principe": { visit: "Quảng trường lớn, nhộn nhịp ở khu Realejo với nhiều quán tapas và bàn ngoài trời. Gần Airbnb — lý tưởng cho bữa tối nhẹ nhàng. Đi một vòng rồi chọn quán đông khách.",

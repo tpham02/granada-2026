@@ -258,6 +258,19 @@ const PLACES = {
     buy: []
   },
 
+  "centro-lorca": {
+    city: "granada",
+    es: "Centro Federico García Lorca",
+    en: "Federico García Lorca Centre",
+    vi: "Trung tâm Federico García Lorca",
+    q: "Centro Federico García Lorca, Plaza de la Romanilla, Granada",
+    visit: "Modern cultural centre beside the Cathedral that holds Lorca's archive, with exhibitions about the poet. Flat, indoors, lifts. Wednesdays listed as about 11:00–14:00 and 17:00–20:00; check what's on: 958 274 062.",
+    history: "Federico García Lorca (1898–1936) là nhà thơ và nhà viết kịch nổi tiếng nhất của Tây Ban Nha thế kỷ 20, người Granada. Ông viết về tình yêu, cái chết và tâm hồn Andalucía, với thơ “Romancero gitano” và các vở kịch như “Đám cưới máu” và “Ngôi nhà của Bernarda Alba”. Năm 1936, khi nội chiến Tây Ban Nha vừa nổ ra, ông bị bắt và bị xử bắn gần Granada; đến nay vẫn chưa tìm thấy hài cốt.\n\nTrung tâm mang tên ông mở cửa năm 2015, lưu giữ kho tư liệu của gia đình Lorca: bản thảo, thư từ, tranh vẽ và ảnh. Buổi sáng đi thăm nhà mùa hè của ông, rồi đến đây là trọn một ngày về Lorca.",
+    eat: [],
+    try: [],
+    buy: []
+  },
+
   "cuarto-real": {
     city: "granada",
     es: "Cuarto Real de Santo Domingo",

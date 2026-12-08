@@ -68,8 +68,8 @@ const IDEAS = {
     steps: [{ t: "Taxi to the Monasterio de la Cartuja (opens 10:00)", p: "cartuja" }, { t: "Cloister, church & the white-and-gold sacristy (about 1 hour)", p: "cartuja" }, { t: "Taxi back; lunch at Mercado de San Agustín", p: "mercado-san-agustin" }] },
   "am-train": { slot: "gr-morning", title: "Tourist train ride: see Granada sitting down", sub: "Hop-on train past the Alhambra, Albaicín and city. Almost no walking. 2-day ticket about €14 adults / €7 over 65 (check).", effort: "easy", tags: ["no car", "no walking", "sit down"],
     steps: [{ t: "Board at the nearest Granada City Tour stop (check the map; the Cathedral stop is out of service). Runs about 09:30–19:30 in winter." }, { t: "Ride the loop up toward the Alhambra and through the Albaicín", p: "mirador-san-nicolas" }, { t: "Optional: hop off at the Albaicín for coffee at Plaza Larga, then hop back on", p: "plaza-larga" }, { t: "Lunch near Plaza Nueva at Bodegas Castañeda", p: "plaza-nueva" }] },
-  "am-lorca": { slot: "gr-morning", title: "Lorca's summer house & García Lorca Park", sub: "Big flat park with rose gardens + a short guided visit to the poet's house. The house is closed Sundays, Mondays and holidays.", effort: "easy", tags: ["no car", "taxi 10 min", "flat"], closed: ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-13"],
-    steps: [{ t: "Taxi to Huerta de San Vicente (check guided-visit times)", p: "huerta-lorca" }, { t: "Guided visit of the house, about 30 minutes", p: "huerta-lorca" }, { t: "Slow walk & benches in the park", p: "huerta-lorca" }, { t: "Taxi back for lunch in the Realejo", p: "campo-principe" }] },
+  "am-lorca": { slot: "gr-morning", title: "Lorca morning: his summer house, the park & the Lorca Centre", sub: "Flat and easy, taxis between stops. The house is closed Sundays, Mondays and holidays.", effort: "easy", tags: ["no car", "taxi 10 min", "flat"], closed: ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-13"],
+    steps: [{ t: "~10:15 Taxi (10 min) to the Huerta de San Vicente, inside the García Lorca Park. Maps: \"Huerta de San Vicente, Granada\"", p: "huerta-lorca" }, { t: "10:45 or 11:30 guided visit of the house, 30 min, max 15 people. Winter starts 10:00, 10:45, 11:30, 12:15, 13:00. Tickets €3, €1 for seniors. Call 958 849 112 early to save places", p: "huerta-lorca" }, { t: "Slow walk in the flat park: rose garden, ponds, benches", p: "huerta-lorca" }, { t: "~12:15 Taxi (10 min) to the Centro Federico García Lorca, Plaza de la Romanilla by the Cathedral: exhibitions on the poet, flat with lifts (Wed listed 11:00–14:00)", p: "centro-lorca" }, { t: "Optional, 5 min walk: Casa de los Tiros, Calle Pavaneras 19, the palace with stone muskets (listed Tue–Sat 11:00–14:00; call 958 221 072)", p: "casa-tiros" }, { t: "~13:45 Taxi home for lunch and a rest before Sacromonte and the flamenco" }] },
 
   /* Granada lunches */
   "lunch-castaneda": { slot: "gr-lunch", title: "Tapas at Bodegas Castañeda", sub: "Old-school bar off Plaza Nueva", effort: "easy", tags: ["tapas"],
@@ -176,11 +176,11 @@ const DAYS = [
     ]
   },
   {
-    date: "2026-12-08", city: "Granada", title: "Realejo & the river", vi: "Khu Realejo & bờ sông",
+    date: "2026-12-08", city: "Granada", title: "Cuarto Real, San Jerónimo & the river", vi: "Cuarto Real, San Jerónimo & bờ sông",
     work: true,
-    notes: ["Public holiday in Spain (Immaculate Conception): monuments may have holiday hours, and many shops are closed."],
+    notes: ["✓ Done: Cuarto Real de Santo Domingo, San Jerónimo Monastery, the Basilica of San Juan de Dios and the Genil river walk.", "Public holiday in Spain (Immaculate Conception): monuments may have holiday hours, and many shops are closed."],
     blocks: [
-      { id: "d4-am", time: "10:00", end: "13:30", kind: "flex", slot: "gr-morning", plan: "am-realejo", backup: "am-salon" },
+      { id: "d4-am", time: "10:00", end: "13:30", kind: "booking", title: "✓ What we visited", steps: [{ t: "Cuarto Real de Santo Domingo", p: "cuarto-real" }, { t: "Royal Monastery of San Jerónimo", p: "san-jeronimo" }, { t: "Basilica of San Juan de Dios", p: "san-juan-dios" }, { t: "Walk along the Genil river", p: "jardines-salon" }] },
       { id: "d4-lunch", time: "14:00", kind: "flex", slot: "gr-lunch", plan: "lunch-realejo" },
       { id: "d4-work", time: "15:00", kind: "work", title: "Thảo works", steps: [{ t: "Ba Mẹ rest or stroll nearby" }] },
       { id: "d4-eve", time: "20:00", kind: "flex", slot: "gr-evening", plan: "eve-home" }
@@ -189,10 +189,10 @@ const DAYS = [
   {
     date: "2026-12-09", city: "Granada", title: "Lorca's house, Sacromonte & flamenco", vi: "Nhà Lorca, Sacromonte & Flamenco",
     work: true,
-    notes: ["Lorca's house (Huerta de San Vicente) is seen on 30-minute guided visits in small groups. Call 958 849 112 to book a time, ideally 10:00 or 11:00. Winter hours about 10:00–17:00."],
+    notes: ["Lorca's house: guided visits only, 30 min, max 15 people, starting 10:00, 10:45, 11:30, 12:15… Call 958 849 112 early to save places.", "Flamenco tonight at 19:15 (keep it). If Ba is tired after the morning, skip the Sacromonte walk: rest at home and take a taxi to Cueva La Faraona at about 18:40."],
     todo: ["Move Wednesday's meeting to a different time"],
     blocks: [
-      { id: "d5-am", time: "10:00", end: "12:30", kind: "flex", slot: "gr-morning", plan: "am-lorca", backup: "am-darro" },
+      { id: "d5-am", time: "10:15", end: "13:45", kind: "flex", slot: "gr-morning", plan: "am-lorca", backup: "am-darro" },
       { id: "d5-lunch", time: "14:00", kind: "flex", slot: "gr-lunch", plan: "lunch-home" },
       { id: "d5-pm", time: "16:00", end: "18:45", kind: "flex", slot: "gr-afternoon", plan: "pm-sacromonte" },
       { id: "d5-flamenco", time: "19:15", kind: "ticket", title: "Flamenco show at Cueva La Faraona", steps: [{ t: "Show starts 19:15 — arrive by 19:00", p: "faraona" }], link: "https://www.cuevalafaraona.com/reservar/?re-product-id=323473" }
