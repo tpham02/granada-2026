@@ -271,6 +271,19 @@ const PLACES = {
     buy: []
   },
 
+  "museo-arqueologico": {
+    city: "granada",
+    es: "Museo Arqueológico (Casa de Castril)",
+    en: "Archaeological Museum (Casa de Castril)",
+    vi: "Bảo tàng Khảo cổ (Casa de Castril)",
+    q: "Museo Arqueológico de Granada, Carrera del Darro 41, Granada",
+    visit: "On the Darro walk, opposite the church of San Pedro y San Pablo. A 16th-century palace with a quiet courtyard and two floors of finds (there are stairs; ask about the lift). About 30 minutes. Tue–Sat about 9:00–21:00, Sun 9:00–15:00, closed Mon. Free for EU citizens, about €1.50 for others. Phone 958 034 666.",
+    history: "Casa de Castril là dinh thự của gia đình Hernando de Zafra — thư ký của hai vị Quân vương Công giáo — xây năm 1539. Mặt tiền đá theo phong cách Phục hưng chạm khắc rất tinh xảo; người Granada kể truyền thuyết về ô cửa sổ bị bịt kín với dòng chữ “Esperándola del cielo” (Chờ nàng từ trời cao), gắn với một mối tình bi thảm.\n\nBên trong là bảo tàng khảo cổ của tỉnh Granada: đồ đá thời tiền sử, tượng và đồ gốm La Mã, và nhiều hiện vật Hồi giáo thời Al-Andalus như bình gốm, đèn đồng và chữ khắc Ả Rập. Sân trong có hàng cột yên tĩnh, có ghế để nghỉ chân.",
+    eat: [],
+    try: [],
+    buy: []
+  },
+
   "cuarto-real": {
     city: "granada",
     es: "Cuarto Real de Santo Domingo",
