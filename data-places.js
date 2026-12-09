@@ -271,6 +271,18 @@ const PLACES = {
     buy: []
   },
 
+  "parque-ciencias": {
+    city: "granada",
+    es: "Parque de las Ciencias y BioDomo",
+    en: "Science Park & BioDomo",
+    vi: "Công viên Khoa học & BioDomo",
+    q: "Parque de las Ciencias, Avenida de la Ciencia, Granada",
+    visit: "A big interactive science museum about 10 minutes by taxi from the Realejo. Mostly indoors and flat, with ramps, lifts and a café. Tue–Sat 10:00–19:00, Sun 10:00–15:00, closed Mon (holiday hours change, so check). Tickets about €10, €8 over 65; the BioDomo (tropical animals) costs extra, about €7 / €6. Pick two or three areas rather than trying to see it all. Phone 958 131 900.",
+    history: "Parque de las Ciencias mở cửa năm 1995 và là một trong những bảo tàng được nhiều người đến thăm nhất Andalucía. Đây là bảo tàng khoa học tương tác: khách được tự tay chạm, thử và chơi với các thí nghiệm, nên rất hợp cho mọi lứa tuổi. Khu bảo tàng rộng hàng chục nghìn mét vuông, gồm nhiều tòa nhà, có cung thiên văn, khu về cơ thể con người, khu về Al-Andalus và khoa học thời Hồi giáo, cùng một tháp quan sát nhìn ra toàn thành phố và dãy Sierra Nevada.\n\nBioDomo khai trương năm 2016: một mái vòm kính lớn tái tạo ba hệ sinh thái nhiệt đới — rừng Amazon, đảo Madagascar và vùng biển Ấn Độ – Thái Bình Dương — với hàng trăm loài động vật và cây cối. Bên trong ấm áp quanh năm, rất dễ chịu vào ngày tháng Mười Hai lạnh.",
+    eat: [],
+    try: [],
+    buy: []
+  },
   "museo-arqueologico": {
     city: "granada",
     es: "Museo Arqueológico (Casa de Castril)",
