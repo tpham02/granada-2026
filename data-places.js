@@ -403,6 +403,42 @@ const PLACES = {
     try: ["remojon", "berenjenas-miel"],
     buy: ["Fajalauza ceramics from small Albaicín workshops — the style is named after the Fajalauza gate in the old wall"]
   },
+  "max-moreau": {
+    city: "granada",
+    es: "Carmen Museo Max Moreau",
+    en: "Max Moreau House-Museum",
+    vi: "Nhà – bảo tàng họa sĩ Max Moreau",
+    q: "Carmen Museo Max Moreau, Camino Nuevo de San Nicolás 12, Granada",
+    visit: "Camino Nuevo de San Nicolás 12, two minutes from the Mirador de San Nicolás. Free. A small house and terraced garden with paintings and a view of the Alhambra. Hours vary by source: about Tue–Sat 10:30–13:30, closed Sun and Mon, so check the door. A few steps in the garden.",
+    history: "Max Moreau là họa sĩ người Bỉ ở thế kỷ 20, nổi tiếng với tranh chân dung. Ông yêu Granada và sống những năm cuối đời trong ngôi “carmen” — kiểu nhà có vườn tường bao quanh đặc trưng của Albaicín — ngay cạnh điểm ngắm San Nicolás.\n\nSau khi ông mất, gia đình hiến tặng ngôi nhà cho thành phố. Ngày nay đây là bảo tàng nhỏ, giữ nguyên phòng ốc, xưởng vẽ và nhiều bức tranh của ông, cùng khu vườn bậc thang nhìn thẳng sang Alhambra.",
+    eat: [],
+    try: [],
+    buy: []
+  },
+  "mezquita-mayor": {
+    city: "granada",
+    es: "Mezquita Mayor de Granada (jardín)",
+    en: "Great Mosque of Granada (garden)",
+    vi: "Vườn Nhà thờ Hồi giáo lớn Granada",
+    q: "Mezquita Mayor de Granada, Plaza de San Nicolás, Granada",
+    visit: "Right beside the Mirador de San Nicolás. Visitors can enter the garden free of charge; it's quiet, with benches and the same Alhambra view as the Mirador but fewer people. Reported open from about 11:00 (hours not confirmed). The prayer hall is for worship, so stay in the garden and dress modestly.",
+    history: "Nhà thờ Hồi giáo lớn Granada khánh thành năm 2003. Đây là nhà thờ Hồi giáo đầu tiên được xây ở Granada sau hơn 500 năm, kể từ khi vương quốc Hồi giáo cuối cùng ở Tây Ban Nha sụp đổ năm 1492.\n\nCông trình được xây theo phong cách Andalusí truyền thống, với tháp minaret bằng gạch. Khu vườn mở cửa cho mọi người vào ngắm cảnh Alhambra trong yên tĩnh.",
+    eat: [],
+    try: [],
+    buy: []
+  },
+  "dar-horra": {
+    city: "granada",
+    es: "Palacio de Dar al-Horra",
+    en: "Palace of the Honest Lady (Dar al-Horra)",
+    vi: "Cung điện Dar al-Horra (Cung của Hoàng hậu)",
+    q: "Palacio de Dar al-Horra, Callejón de las Monjas, Granada",
+    visit: "Callejón de las Monjas, in the upper Albaicín between San Nicolás and Plaza Larga. Daily 10:00–17:00 in winter. Andalusian Monuments ticket €8.48: it also covers El Bañuelo, Casa Horno de Oro and Corral del Carbón the same day. EU citizens over 65 pay less with ID. There is no ticket office at the palace, so buy online by 23:59 the day before at tickets.alhambra-patronato.es. Small, about 20 minutes; the courtyard is on one level.",
+    history: "Dar al-Horra nghĩa là “Nhà của Phu nhân Cao quý”. Cung điện nhỏ này xây vào thế kỷ 15 trên nền cung điện cũ thế kỷ 11, là nơi ở của hoàng hậu Aixa — mẹ của Boabdil, vị vua Hồi giáo cuối cùng của Granada. Bà nổi tiếng mạnh mẽ; tương truyền khi Boabdil khóc lúc rời Granada, bà nói: “Hãy khóc như đàn bà cho điều con không giữ được như đàn ông.”\n\nSau năm 1492, Nữ hoàng Isabel giao khu đất cho tu viện Santa Isabel la Real. Cung điện còn giữ sân trong với cổng vòm và hành lang kiểu Nasrid, cùng tầm nhìn ra Alhambra.",
+    eat: [],
+    try: [],
+    buy: []
+  },
   "plaza-larga": {
     city: "granada",
     es: "Plaza Larga",
