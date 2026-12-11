@@ -227,6 +227,7 @@ const DAYS = [
     blocks: [
       { id: "d7-am", time: "10:00", end: "14:00", kind: "flex", slot: "gr-morning", plan: "am-albaicin-morning", backup: "am-albaicin" },
       { id: "d7-pm", time: "16:00", kind: "flex", slot: "gr-afternoon", plan: "pm-shopping" },
+      { id: "d7-meet0", time: "19:00", end: "20:00", kind: "work", title: "Thảo has a meeting (1 hour)", steps: [{ t: "1:00 – 2:00 PM Boston" }] },
       { id: "d7-eve", time: "20:00", kind: "flex", slot: "gr-evening", plan: "eve-realejo", planNote: "Dinner" },
       { id: "d7-meet", time: "21:00", kind: "work", title: "Thảo has a meeting", steps: [{ t: "3:00 PM Boston" }] }
     ]
