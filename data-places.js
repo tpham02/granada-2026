@@ -30,17 +30,17 @@ const PLACES = {
     try: ["pisto", "queso-manchego", "migas", "duelos", "vino-mancha"],
     buy: ["Queso manchego (sheep's-milk cheese; vacuum-packed travels well)", "La Mancha saffron (azafrán de La Mancha)", "Little Don Quixote & Sancho Panza figurines"]
   },
-  "banos-encina": {
+  "valdepenas": {
     city: "road",
-    es: "Castillo de Burgalimar (Baños de la Encina)",
-    en: "Burgalimar Castle, Baños de la Encina",
-    vi: "Lâu đài Burgalimar (Baños de la Encina)",
-    q: "Castillo de Burgalimar, Plaza de Santa María 1, 23711 Baños de la Encina, Jaén",
-    visit: "About 1 h 40 min north of Granada and about 10 minutes off the A-4. Plaza de Santa María 1, 23711 Baños de la Encina. Parking about 120 m away; the village streets are narrow and the castle is on a hill, so go slowly with Ba. Good for a 20-minute look from outside. The inside is by 45-minute guided tour only: Sat, Sun & holidays 10:30, 11:15, 12:00, 12:45 and 13:30, plus late afternoon (about €4.50, €3.50 over 65). Hours vary by source, so call 626 818 446.",
-    history: "Burgalimar là một pháo đài Hồi giáo xây bằng đất nện màu vàng đỏ, với hàng tháp vuông bao quanh đỉnh đồi. Theo truyền thống, lâu đài được xây vào thế kỷ 10, thời các caliph Córdoba; một số nhà nghiên cứu cho rằng công trình có từ thế kỷ 12.\n\nNơi đây canh giữ con đường giữa Andalucía và vùng cao nguyên miền trung, nên hai phe Hồi giáo và Thiên Chúa giáo nhiều lần tranh giành. Đến thế kỷ 13, vua Fernando III của Castilla chiếm hẳn lâu đài. Từ trên đồi nhìn xuống là làng cổ Baños de la Encina và những rừng ô liu của tỉnh Jaén.",
+    es: "Molino de Gregorio Prieto (Valdepeñas)",
+    en: "Gregorio Prieto Windmill, Valdepeñas",
+    vi: "Cối xay gió Gregorio Prieto (Valdepeñas)",
+    q: "Molino Gregorio Prieto, Plaza de la Guardia Civil, 13300 Valdepeñas, Ciudad Real",
+    visit: "About 2 h 30 min north of Granada and about 5 minutes off the A-4. Plaza de la Guardia Civil s/n, 13300 Valdepeñas. On flat ground at the north edge of town, so there's no hill to drive up. The outside is free to see at any time; allow 20 minutes. Use A-4 exit 199 and the wide Avenida del Vino; there's a car park beside the windmill. Phone 926 31 33 68.",
+    history: "Chiếc cối xay gió này được dựng vào thập niên 1950, gắn với tên tuổi họa sĩ Gregorio Prieto, người con của Valdepeñas. Ông rất yêu những chiếc cối xay gió của vùng La Mancha và vẽ chúng nhiều lần. Trang du lịch của vùng Castilla-La Mancha giới thiệu đây là cối xay gió lớn nhất thế giới.\n\nValdepeñas nằm ngay bên đường A-4 và nổi tiếng khắp Tây Ban Nha về rượu vang.",
     eat: [],
-    try: [],
-    buy: []
+    try: ["vino-mancha", "queso-manchego"],
+    buy: ["Valdepeñas wine", "Queso manchego"]
   },
   "consuegra": {
     city: "road",

@@ -1,5 +1,5 @@
 // Offline support: app files cache-first; photos cached as they're seen.
-const APP = "granada-app-v29";
+const APP = "granada-app-v30";
 const PHOTOS = "photos-v1";
 const FILES = ["./", "index.html", "styles.css", "app.js", "data-places.js", "data-food.js", "data-trip.js", "data-photos.js", "data-shops.js", "vi-trip.js", "vi-places.js", "vi-food-shops.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "vendor/pdfjs/pdf.min.mjs", "vendor/pdfjs/pdf.worker.min.mjs"];
 
