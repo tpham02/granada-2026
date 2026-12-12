@@ -30,6 +30,18 @@ const PLACES = {
     try: ["pisto", "queso-manchego", "migas", "duelos", "vino-mancha"],
     buy: ["Queso manchego (sheep's-milk cheese; vacuum-packed travels well)", "La Mancha saffron (azafrán de La Mancha)", "Little Don Quixote & Sancho Panza figurines"]
   },
+  "banos-encina": {
+    city: "road",
+    es: "Castillo de Burgalimar (Baños de la Encina)",
+    en: "Burgalimar Castle, Baños de la Encina",
+    vi: "Lâu đài Burgalimar (Baños de la Encina)",
+    q: "Castillo de Burgalimar, Plaza de Santa María 1, 23711 Baños de la Encina, Jaén",
+    visit: "About 1 h 40 min north of Granada and about 10 minutes off the A-4. Plaza de Santa María 1, 23711 Baños de la Encina. Parking about 120 m away; the village streets are narrow and the castle is on a hill, so go slowly with Ba. Good for a 20-minute look from outside. The inside is by 45-minute guided tour only: Sat, Sun & holidays 10:30, 11:15, 12:00, 12:45 and 13:30, plus late afternoon (about €4.50, €3.50 over 65). Hours vary by source, so call 626 818 446.",
+    history: "Burgalimar là một pháo đài Hồi giáo xây bằng đất nện màu vàng đỏ, với hàng tháp vuông bao quanh đỉnh đồi. Theo truyền thống, lâu đài được xây vào thế kỷ 10, thời các caliph Córdoba; một số nhà nghiên cứu cho rằng công trình có từ thế kỷ 12.\n\nNơi đây canh giữ con đường giữa Andalucía và vùng cao nguyên miền trung, nên hai phe Hồi giáo và Thiên Chúa giáo nhiều lần tranh giành. Đến thế kỷ 13, vua Fernando III của Castilla chiếm hẳn lâu đài. Từ trên đồi nhìn xuống là làng cổ Baños de la Encina và những rừng ô liu của tỉnh Jaén.",
+    eat: [],
+    try: [],
+    buy: []
+  },
   "consuegra": {
     city: "road",
     es: "Molinos de Consuegra",
@@ -64,7 +76,7 @@ const PLACES = {
     en: "East Square & Royal Palace",
     vi: "Quảng trường Oriente & Cung điện Hoàng gia Madrid",
     q: "Plaza de Oriente, Madrid",
-    visit: "Flat, pleasant walk through the gardens and statues in front of the palace. Going inside the palace is optional (about 1 hour, ticket).",
+    visit: "Flat, pleasant walk through the gardens and statues in front of the palace. Going inside the palace takes about 45 minutes. Oct–Mar: Mon–Sat 10:00–18:00, Sun 10:00–16:00; last entry one hour before closing. €18, €9 over 65. Entrance from Plaza de la Armería, by the cathedral. It can close for official events, so check tickets.patrimonionacional.es.",
     history: "Nơi đây từng là pháo đài Hồi giáo do tiểu vương Muhammad I của Córdoba xây vào thế kỷ 9 — chính là khởi nguồn của thành phố Madrid. Sau này pháo đài thành lâu đài của các vua Tây Ban Nha, nhưng bị cháy rụi vào đêm Giáng sinh năm 1734.\n\nVua Felipe V cho xây cung điện mới bằng đá (1738–1755). Với khoảng 3.400 phòng, đây là cung điện hoàng gia lớn nhất Tây Âu. Ngày nay vua Tây Ban Nha không sống ở đây mà chỉ dùng cho các nghi lễ quốc gia. Quảng trường Oriente phía trước có hàng tượng các vị vua cổ — ban đầu những bức tượng này được làm để đặt trên nóc cung điện.",
     eat: [
       { name: "Café de Oriente", tapas: "none", q: "Café de Oriente, Plaza de Oriente, Madrid", note: "Elegant old café facing the palace — nice for a hot drink.", order: "chocolate caliente, café con leche" }
@@ -78,7 +90,7 @@ const PLACES = {
     en: "Main Square & Christmas Market",
     vi: "Quảng trường Thị chính & Chợ Giáng sinh",
     q: "Plaza Mayor, Madrid",
-    visit: "Christmas market stalls fill the square in December (nativity figures, decorations, funny wigs). Can be very crowded in the evening — keep bags in front.",
+    visit: "Christmas market stalls fill the square in December (nativity figures, decorations, funny wigs). Open 27 Nov–31 Dec: Sun–Thu 10:00–21:00, Fri & Sat 10:00–22:00. Can be very crowded in the evening — keep bags in front.",
     history: "Quảng trường hình chữ nhật khép kín này được hoàn thành năm 1619 dưới thời vua Felipe III (tượng vua cưỡi ngựa ở giữa). Suốt nhiều thế kỷ, đây là “sân khấu” của Madrid: đấu bò, lễ đăng quang, lễ phong thánh, và cả những cuộc xử án của Tòa án Dị giáo. Quảng trường bị cháy ba lần; lần cháy năm 1790 khiến kiến trúc sư Juan de Villanueva phải xây lại thành dạng khép kín như ngày nay.\n\nChợ Giáng sinh ở đây có từ thế kỷ 19. Người Madrid đến mua tượng nhỏ để dựng hang đá Chúa Giáng sinh (belén) — truyền thống quan trọng hơn cả cây thông Noel ở Tây Ban Nha.",
     eat: [
       { name: "La Campana", tapas: "order", q: "La Campana, Calle Botoneras, Madrid", note: "Tiny bar just off the square, famous for the Madrid squid sandwich. Stand-up, quick, cheap.", order: "bocadillo de calamares, una caña" },

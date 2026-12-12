@@ -17,6 +17,10 @@ const IDEAS = {
     steps: [{ t: "Coffee & toilet stop at a highway service area" }, { t: "Arrive in Granada early and rest" }] },
 
   /* Drive Granada → Madrid (Sat 12) */
+  "north-banos-lapice": { slot: "drive-north", title: "Baños de la Encina castle + lunch in Puerto Lápice", sub: "Two short stops close to the A-4. Leave by 9:00 to reach the Royal Palace before its last entry at 17:00.", effort: "easy", tags: ["car"],
+    steps: [{ t: "9:00 Leave Granada: A-44 north, then the A-4 toward Madrid" }, { t: "~10:40 Stop 1, about 20 min: Castillo de Burgalimar, a Moorish castle. GPS: Plaza de Santa María 1, 23711 Baños de la Encina (Jaén). About 10 min off the A-4, with parking about 120 m away. See it from outside and enjoy the view; the inside is only by 45-min guided tour (Sat 10:30, 11:15, 12:00…; about €4.50, €3.50 over 65)", p: "banos-encina" }, { t: "~11:05 Back to the A-4 north" }, { t: "~13:00 Stop 2, about 45 min: lunch at Venta del Quijote. GPS: Calle Molino 4, 13650 Puerto Lápice (Ciudad Real), right by the A-4. Call 620 88 77 14 on the way to check they're serving and to book", p: "puerto-lapice" }, { t: "~13:45 Drive on to Madrid (about 1 h 40 min); fill the tank before returning the car" }] },
+  "north-banos-consuegra": { slot: "drive-north", title: "Baños de la Encina castle + Consuegra windmills", sub: "Choose this if you already stopped in Puerto Lápice on the way down. Buy sandwiches before you go: there's no time for a sit-down lunch.", effort: "easy", tags: ["car"],
+    steps: [{ t: "9:00 Leave Granada: A-44 north, then the A-4 toward Madrid" }, { t: "~10:40 Stop 1, about 20 min: Castillo de Burgalimar from outside. GPS: Plaza de Santa María 1, 23711 Baños de la Encina (Jaén)", p: "banos-encina" }, { t: "~13:15 Stop 2, about 20 min: the windmills. GPS: Cerro Calderico, 45700 Consuegra (Toledo). Free to walk around outside, free parking by the mills. The castle closes at lunchtime (about 13:30–16:00), so see it from outside", p: "consuegra" }, { t: "~13:35 Drive on to Madrid (about 1 h 40 min); fill the tank before returning the car" }] },
   "north-jaen": { slot: "drive-north", title: "Stop at the Jaén castle viewpoint", sub: "About 1 h in; 10–15 min drive up from the highway", effort: "easy", tags: ["car"],
     steps: [{ t: "Drive north toward Jaén (about 1 hour)" }, { t: "Drive up to Castillo de Santa Catalina; walk to the white cross", p: "jaen-castle" }, { t: "Coffee at the Parador", p: "jaen-castle" }, { t: "Continue to Madrid (about 3 h 30 min)" }] },
   "north-consuegra": { slot: "drive-north", title: "Stop at the Consuegra windmills", sub: "About 20 min off the A-4 near Madridejos (+40 min)", effort: "easy", tags: ["car"],
@@ -127,8 +131,10 @@ const IDEAS = {
     steps: [{ t: "Taxi up to the Albaicín", p: "mirador-san-nicolas" }, { t: "Dinner at El Huerto de Juan Ranas or Mirador de Morayma (book ahead)", p: "mirador-san-nicolas" }] },
 
   /* Madrid */
+  "mad-palace": { slot: "mad-afternoon", title: "Royal Palace, then the Christmas market & lights", sub: "Palace open today 10:00–18:00 (last entry 17:00). Christmas market open today 10:00–22:00.", effort: "moderate", tags: ["taxi", "walk"],
+    steps: [{ t: "~16:00 Taxi to the Royal Palace (about 25 min from the airport). Leave suitcases at the hotel first: the palace asks visitors not to bring them" }, { t: "By 16:30 Royal Palace, Calle de Bailén s/n; visitors enter from Plaza de la Armería, by the cathedral. Open 10:00–18:00, last entry 17:00; about 45 min inside. €18, €9 over 65. Book at tickets.patrimonionacional.es once you know you'll be on time", p: "palacio-real" }, { t: "If you can't get there by 17:00: see the palace from Plaza de Oriente (free) and visit the Almudena Cathedral next door, open 10:00–20:30, €1 donation", p: "palacio-real" }, { t: "~17:45 Plaza Mayor Christmas market: about 12 min on foot, or a short taxi. Open 10:00–22:00 on Saturdays. Crowded, so keep bags in front", p: "plaza-mayor" }, { t: "~18:45 Puerta del Sol, 5 min away: giant Christmas tree and lights", p: "puerta-sol" }, { t: "~19:30 Taxi to the hotel: Ba Mẹ need to be at the airport by about 4:30 AM" }] },
   "mad-xmas": { slot: "mad-afternoon", title: "Madrid Christmas walk", sub: "Royal Palace gardens → Plaza Mayor market → Puerta del Sol", effort: "moderate", tags: ["taxi", "walk"],
-    steps: [{ t: "(Optional) Taxi to Plaza de Oriente; gardens & statues in front of the Royal Palace", p: "palacio-real" }, { t: "Plaza Mayor Christmas market", p: "plaza-mayor" }, { t: "Puerta del Sol — giant Christmas tree and lights, 2 min away", p: "puerta-sol" }] },
+    steps: [{ t: "(Optional) Taxi to Plaza de Oriente; gardens & statues in front of the Royal Palace", p: "palacio-real" }, { t: "Plaza Mayor Christmas market (Sun–Thu 10:00–21:00, Fri & Sat until 22:00)", p: "plaza-mayor" }, { t: "Puerta del Sol — giant Christmas tree and lights, 2 min away", p: "puerta-sol" }] },
   "mad-food": { slot: "mad-afternoon", title: "Madrid food crawl", sub: "Mercado de San Miguel, squid sandwich, churros", effort: "easy", tags: ["walk"],
     steps: [{ t: "Mercado de San Miguel tapas", p: "plaza-mayor" }, { t: "Bocadillo de calamares at La Campana", p: "plaza-mayor" }, { t: "Churros at Chocolatería San Ginés", p: "puerta-sol" }] },
   "mad-rest": { slot: "mad-afternoon", title: "Rest at the hotel, lights after dark", sub: "Early flight tomorrow for Ba Mẹ", effort: "easy", tags: ["easy"],
@@ -234,12 +240,12 @@ const DAYS = [
   },
   {
     date: "2026-12-12", city: "Granada → Madrid", title: "Drive back to Madrid", vi: "Lái xe về Madrid",
-    notes: ["Check the car rental return time & fuel policy.", "Ba Mẹ fly at 7 AM tomorrow — pack tonight."],
+    notes: ["Check the car rental return time & fuel policy.", "Ba Mẹ fly at 7 AM tomorrow — pack tonight.", "Leave by 9:00. The Royal Palace lets the last visitors in at 17:00 and closes at 18:00, so keep both stops short."],
     blocks: [
-      { id: "d8-out", time: "09:00", kind: "booking", title: "Check out of the Airbnb", steps: [{ t: "Leave keys as instructed" }] },
-      { id: "d8-drive", time: "09:30", end: "14:00", kind: "flex", slot: "drive-north", plan: "north-jaen" },
-      { id: "d8-car", time: "14:30", kind: "booking", title: "Return the car", steps: [{ t: "Return the rental car in Madrid" }] },
-      { id: "d8-pm", time: "15:30", kind: "flex", slot: "mad-afternoon", plan: "mad-xmas" },
+      { id: "d8-out", time: "08:45", kind: "booking", title: "Check out of the Airbnb", steps: [{ t: "Leave keys as instructed" }] },
+      { id: "d8-drive", time: "09:00", end: "15:30", kind: "flex", slot: "drive-north", plan: "north-banos-lapice", backup: "north-banos-consuegra" },
+      { id: "d8-car", time: "15:30", kind: "booking", title: "Return the car", steps: [{ t: "Return the rental car in Madrid" }] },
+      { id: "d8-pm", time: "16:00", end: "19:30", kind: "flex", slot: "mad-afternoon", plan: "mad-palace", backup: "mad-xmas" },
       { id: "d8-eve", time: "20:00", kind: "flex", slot: "mad-evening", plan: "mad-dinner-hotel" }
     ]
   },
